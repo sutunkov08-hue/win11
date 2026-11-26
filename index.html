@@ -451,6 +451,10 @@ hr.sep{border:none;border-top:1px solid var(--stroke);margin:12px 0}
 .asst-sugg{display:flex;gap:7px;flex-wrap:wrap;padding:9px 14px 0}
 .asst-sugg button{font-size:11.5px;padding:5px 11px;border-radius:14px;border:1px solid var(--stroke);background:var(--card);color:var(--text)}
 .asst-sugg button:hover{background:var(--hover)}
+.asst-cfg{padding:11px 14px;border-top:1px solid var(--stroke);display:flex;flex-direction:column;gap:7px;font-size:12px}
+.asst-cfg.hidden{display:none}
+.asst-cfg .row{display:flex;gap:7px}
+.asst-cfg input,.asst-cfg select{flex:1;min-width:0}
 
 /* ---------- fifteens ---------- */
 .ft-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px}
@@ -477,6 +481,55 @@ hr.sep{border:none;border-top:1px solid var(--stroke);margin:12px 0}
 .vp-bar{display:flex;justify-content:center;padding:9px;gap:9px;background:rgba(255,255,255,.06)}
 .vp-bar button{width:38px;height:38px;border-radius:6px;font-size:15px;background:rgba(255,255,255,.12);color:#fff}
 
+/* ---------- SVG icons ---------- */
+svg.ic-svg{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:currentColor}
+.titlebar .t-icon svg{width:15px;height:15px}
+.tb-btn>span svg{width:21px;height:21px}
+.tray-btn svg{width:16px;height:16px}
+.sm-app .ic svg{width:22px;height:22px}
+.reco-item .ic svg{width:20px;height:20px}
+.desk-icon .ic svg{width:44px;height:44px}
+.ex-item .ic svg{width:20px;height:20px}
+.ex-side .side-ic svg{width:16px;height:16px}
+.ex-side .side-ic{display:inline-flex;width:18px;justify-content:center;color:var(--accent)}
+.store-app .ic svg{width:34px;height:34px}
+#alttab .at-item .ic svg{width:33px;height:33px}
+.ctx-item .ic svg{width:15px;height:15px}
+.qs-tile .ic svg{width:17px;height:17px}
+.qs-slider svg{width:16px;height:16px;flex-shrink:0}
+.mp-track svg{width:14px;height:14px;color:var(--accent)}
+.edge-link .ic svg{width:22px;height:22px}
+.edge-logo svg{width:52px;height:52px}
+#sm-power svg{width:16px;height:16px}
+#dialog-box h3 svg{width:18px;height:18px}
+
+/* ---------- solitaire card faces ---------- */
+.card .cr{position:absolute;top:3px;left:5px;font-weight:700;font-size:13px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:1px}
+.card .cr svg{width:10px;height:10px}
+.card .cr.br{top:auto;bottom:3px;left:auto;right:5px;transform:rotate(180deg)}
+.card .cpips{position:absolute;inset:15px 18px}
+.card .pip{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%)}
+.card .pip svg{width:100%;height:100%}
+.card .pip.fl{transform:translate(-50%,-50%) rotate(180deg)}
+.card .pip.ace{width:34px;height:34px}
+.card .cfig{position:absolute;inset:16px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card .cfig svg{width:36px;height:36px}
+.card .cfig b{font-size:14px;letter-spacing:.5px}
+
+/* ---------- parkour ---------- */
+.pk-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px}
+.pk-hud{font-size:14px}
+.pk-cv{background:linear-gradient(180deg,#0b1e33 0%,#123a5c 55%,#0d2a44 100%);border-radius:10px;width:min(600px,96%);touch-action:none}
+.pk-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,16,28,.72);color:#fff;border-radius:10px;text-align:center}
+
+/* ---------- messenger online ---------- */
+.msg-head-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+.msg-online{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-sec)}
+.msg-online .dot{width:8px;height:8px;border-radius:50%;background:#2ea043;display:inline-block}
+.msg-online .dot.off{background:#8a99a8}
+.msg-head button.msg-invite{font-size:11.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--stroke);background:var(--card);color:var(--text);display:inline-flex;align-items:center;gap:5px}
+.msg-head button.msg-invite:hover{background:var(--hover)}
+
 @media (max-width:700px){
   :root{--tb-h:44px}
   #startmenu{width:calc(100vw - 12px)}
@@ -502,11 +555,11 @@ hr.sep{border:none;border-top:1px solid var(--stroke);margin:12px 0}
     <div id="tb-center"></div>
     <div id="tb-right">
       <button class="tray-btn hide-sm" id="tray-lang">RU</button>
-      <button class="tray-btn hide-sm" id="tray-net">📶</button>
-      <button class="tray-btn" id="tray-vol">🔊</button>
+      <button class="tray-btn hide-sm" id="tray-net"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.wifi}</svg></button>
+      <button class="tray-btn" id="tray-vol"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.volume}</svg></button>
       <div class="tray-btn hide-sm"><div id="tray-battery"><i style="width:76%"></i></div></div>
       <button class="tray-btn" id="tray-clock"><span id="clock-time">00:00</span><span id="clock-date">01.01.2025</span></button>
-      <button class="tray-btn" id="tray-bell">🔔</button>
+      <button class="tray-btn" id="tray-bell"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.bell}</svg></button>
     </div>
   </div>
 
@@ -518,22 +571,22 @@ hr.sep{border:none;border-top:1px solid var(--stroke);margin:12px 0}
     <div id="sm-reco"></div>
     <div id="sm-footer">
       <button id="sm-user"><span class="av">👤</span><span id="sm-username">Пользователь</span></button>
-      <button id="sm-power">⏻</button>
+      <button id="sm-power"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.power}</svg></button>
     </div>
   </div>
 
   <div id="quickpanel" class="panel hidden">
     <div class="qs-grid">
-      <button class="qs-tile" data-q="wifi"><span class="ic">📶</span>Wi-Fi</button>
-      <button class="qs-tile" data-q="bt"><span class="ic">🅱️</span>Bluetooth</button>
-      <button class="qs-tile" data-q="air"><span class="ic">✈️</span>В самолёте</button>
-      <button class="qs-tile" data-q="night"><span class="ic">🌙</span>Ночной свет</button>
-      <button class="qs-tile" data-q="save"><span class="ic">🔋</span>Экономия</button>
-      <button class="qs-tile" data-q="theme"><span class="ic">🌓</span>Тема</button>
+      <button class="qs-tile" data-q="wifi"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.wifi}</svg></span>Wi-Fi</button>
+      <button class="qs-tile" data-q="bt"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.bluetooth}</svg></span>Bluetooth</button>
+      <button class="qs-tile" data-q="air"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.airplane}</svg></span>В самолёте</button>
+      <button class="qs-tile" data-q="night"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.moon}</svg></span>Ночной свет</button>
+      <button class="qs-tile" data-q="save"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.battery}</svg></span>Экономия</button>
+      <button class="qs-tile" data-q="theme"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.moon}</svg></span>Тема</button>
     </div>
-    <div class="qs-slider">💡<input type="range" id="qs-bright" min="25" max="100" value="100"></div>
-    <div class="qs-slider">🔊<input type="range" id="qs-vol" min="0" max="100" value="65"></div>
-    <div class="qs-foot"><button id="qs-settings" title="Параметры">⚙️</button></div>
+    <div class="qs-slider"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.sun}</svg><input type="range" id="qs-bright" min="25" max="100" value="100"></div>
+    <div class="qs-slider"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.volume}</svg><input type="range" id="qs-vol" min="0" max="100" value="65"></div>
+    <div class="qs-foot"><button id="qs-settings" title="Параметры"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.gear}</svg></button></div>
   </div>
 
   <div id="notifpanel" class="panel hidden">
@@ -575,6 +628,67 @@ hr.sep{border:none;border-top:1px solid var(--stroke);margin:12px 0}
 'use strict';
 /* ============================== CORE ============================== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ---------- собственные SVG-иконки (вместо эмодзи) ---------- */
+const ICONS={
+  explorer:'<path fill="#f0b429" d="M2 5.5C2 4.7 2.7 4 3.5 4h5.2l2 2.6h9.8c.8 0 1.5.7 1.5 1.5V10H2z"/><path fill="#ffd166" d="M2 9.5h20v8.9c0 .9-.7 1.6-1.5 1.6h-17c-.8 0-1.5-.7-1.5-1.6z"/>',
+  edge:'<circle cx="12" cy="12" r="10" fill="#0e6fb8"/><path fill="#3ddc97" d="M5 15c3 1.5 9.5 2.2 14-1 .8 3.6-2.4 6.6-6.6 6.6C8 20.6 4.6 18 5 15z"/><path fill="#fff" opacity=".92" d="M12 4a8 8 0 0 1 8 8h-4.6a4.4 4.4 0 0 0-8.2-1.7L4.4 8A8 8 0 0 1 12 4z"/>',
+  notepad:'<rect x="4" y="2.5" width="16" height="19" rx="2" fill="#fff" stroke="#b9c6d8" stroke-width="1.2"/><rect x="4" y="2.5" width="16" height="4.5" rx="2" fill="#3f8cff"/><g stroke="#7d95b5" stroke-width="1.4" stroke-linecap="round"><path d="M7.5 10.5h9M7.5 13.5h9M7.5 16.5h6"/></g>',
+  calc:'<rect x="4" y="2.5" width="16" height="19" rx="2.5" fill="#2d3a4a"/><rect x="6.5" y="5" width="11" height="4" rx="1" fill="#9fe8c1"/><g fill="#5f7186"><rect x="6.5" y="11" width="3" height="2.6" rx=".7"/><rect x="10.5" y="11" width="3" height="2.6" rx=".7"/><rect x="14.5" y="11" width="3" height="2.6" rx=".7"/><rect x="6.5" y="15" width="3" height="2.6" rx=".7"/><rect x="10.5" y="15" width="3" height="2.6" rx=".7"/></g><rect x="14.5" y="15" width="3" height="2.6" rx=".7" fill="#f0b429"/>',
+  settings:'<path fill="#8a99a8" d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6zm9 4.9v-3l-2.6-.5a6.7 6.7 0 0 0-.8-1.9l1.5-2.2-2.1-2.1-2.2 1.5a6.7 6.7 0 0 0-1.9-.8L12.5 2h-3l-.5 2.5a6.7 6.7 0 0 0-1.9.8L4.9 3.8 2.8 5.9l1.5 2.2a6.7 6.7 0 0 0-.8 1.9L1 10.5v3l2.5.5c.2.7.4 1.3.8 1.9l-1.5 2.2 2.1 2.1 2.2-1.5c.6.4 1.2.6 1.9.8l.5 2.5h3l.5-2.5c.7-.2 1.3-.4 1.9-.8l2.2 1.5 2.1-2.1-1.5-2.2c.4-.6.6-1.2.8-1.9z"/>',
+  taskmgr:'<rect x="3" y="3" width="18" height="18" rx="2" fill="#2d3a4a"/><g fill="#4cc2ff"><rect x="6" y="12" width="2.6" height="6"/><rect x="10.2" y="9" width="2.6" height="9"/><rect x="14.4" y="6.5" width="2.6" height="11.5"/></g>',
+  terminal:'<rect x="2.5" y="4" width="19" height="16" rx="2" fill="#101820"/><path d="M6 9l3 3-3 3" stroke="#4cc2ff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 15.5h6" stroke="#e8eaed" stroke-width="1.8" stroke-linecap="round"/>',
+  photos:'<rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="#fff" stroke="#b9c6d8" stroke-width="1.2"/><circle cx="8.3" cy="9.3" r="1.9" fill="#f0b429"/><path fill="#3ddc97" d="M4 18.5l5-6 3.4 3.9 2.6-2.9 5 5z"/>',
+  media:'<rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="#7719aa"/><path fill="#fff" d="M10 7.5l7 4-7 4z"/><rect x="6" y="7.2" width="1.8" height="9.6" rx=".9" fill="#fff" opacity=".85"/>',
+  clocks:'<circle cx="12" cy="12" r="9.5" fill="#fff" stroke="#3f8cff" stroke-width="1.6"/><path d="M12 6.5V12l3.8 2.3" stroke="#2d3a4a" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  paint:'<path fill="#f0b429" d="M12 2.8c-5.2 0-9.3 3.9-9.3 8.9 0 4.9 4.1 8.5 8.6 8.5 1.6 0 2.4-.9 2.4-2 0-.8-.5-1.3-.5-2 0-.9.7-1.6 1.7-1.6h2c2.8 0 5-1.7 5-4.4 0-4.2-4.3-7.4-9.9-7.4z"/><circle cx="7.5" cy="9" r="1.5" fill="#e81123"/><circle cx="12" cy="6.8" r="1.5" fill="#3f8cff"/><circle cx="16.5" cy="9" r="1.5" fill="#107c10"/>',
+  store:'<path fill="#0e6fb8" d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.5 10V6.8a3.5 3.5 0 0 1 7 0V10" stroke="#0e6fb8" stroke-width="1.9" fill="none" stroke-linecap="round"/><path fill="#fff" d="M11 11.5h2v6h-2z"/><path fill="#fff" d="M9 13.5h6v2H9z"/>',
+  bin:'<path fill="#8a99a8" d="M6 7h12l-.9 13a2 2 0 0 1-2 1.9H8.9a2 2 0 0 1-2-1.9z"/><rect x="4.5" y="4.5" width="15" height="2.6" rx="1.3" fill="#5f7186"/><path d="M9.5 4.5V3.4c0-.8.6-1.4 1.4-1.4h2.2c.8 0 1.4.6 1.4 1.4v1.1" stroke="#5f7186" stroke-width="1.6" fill="none"/>',
+  g2048:'<rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#edc22e"/><text x="12" y="15.8" font-size="8.2" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">2048</text>',
+  mines:'<circle cx="11" cy="13.5" r="6.5" fill="#2d3a4a"/><path d="M15.5 8.5l3-3M18 3.5l.3 2.2 2.2.3" stroke="#e81123" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="8.8" cy="11.3" r="1.6" fill="#fff" opacity=".5"/>',
+  solitaire:'<rect x="3" y="4.5" width="11" height="15" rx="1.6" fill="#fff" stroke="#b9c6d8" transform="rotate(-8 8.5 12)"/><rect x="9.5" y="4" width="11.5" height="15.8" rx="1.6" fill="#fff" stroke="#8a99a8"/><path fill="#c0392b" d="M15.2 8.4c-1.2 1.9-2.6 2.8-2.6 4.2a1.6 1.6 0 0 0 2.6 1.2c0 .9-.3 1.6-.9 2.2h1.8c-.6-.6-.9-1.3-.9-2.2a1.6 1.6 0 0 0 2.6-1.2c0-1.4-1.4-2.3-2.6-4.2z"/>',
+  snake:'<path d="M5 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6" stroke="#3ddc97" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="17.5" cy="6" r="2.1" fill="#3ddc97"/><circle cx="18.2" cy="5.4" r=".5" fill="#0d1b12"/>',
+  ttt:'<rect x="3" y="3" width="18" height="18" rx="2.5" fill="#fff" stroke="#8a99a8" stroke-width="1.2"/><path d="M4.5 9h15M4.5 15h15M9 4.5v15M15 4.5v15" stroke="#b9c6d8" stroke-width="1.2"/><path d="M5.8 5.8l2.6 2.6M8.4 5.8L5.8 8.4" stroke="#2d3a4a" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.4" cy="16.4" r="2" stroke="#c0392b" stroke-width="1.6" fill="none"/>',
+  weather:'<circle cx="8.5" cy="9" r="4" fill="#f0b429"/><path fill="#fff" stroke="#b9c6d8" stroke-width="1.1" d="M10 19.5a3.2 3.2 0 0 1-.4-6.4 4.6 4.6 0 0 1 8.9 1.2 2.6 2.6 0 0 1-.6 5.2z"/>',
+  notes:'<rect x="4" y="3.5" width="16" height="17" rx="2" fill="#ffe680"/><rect x="4" y="3.5" width="16" height="4" rx="2" fill="#f0b429"/><g stroke="#c9a227" stroke-width="1.3" stroke-linecap="round"><path d="M7.5 11h9M7.5 14h9M7.5 17h5.5"/></g>',
+  news:'<rect x="3" y="4.5" width="15" height="15" rx="1.8" fill="#fff" stroke="#8a99a8" stroke-width="1.2"/><path fill="#5f7186" d="M18 8h2.2c.8 0 1.3.6 1.3 1.4v8.4a1.7 1.7 0 0 1-3.5 0z"/><g fill="#8a99a8"><rect x="5.5" y="7" width="6" height="4.5" rx=".8"/><g><path d="M13.2 7.5h3.2v1.2h-3.2zM13.2 9.8h3.2V11h-3.2z"/></g><path d="M5.5 13.5h11v1.2h-11zM5.5 16.2h11v1.2h-11z"/></g>',
+  piano:'<rect x="2.5" y="5" width="19" height="14" rx="1.8" fill="#fff" stroke="#5f7186" stroke-width="1.2"/><g fill="#1b1b1b"><rect x="5.4" y="5" width="2.4" height="8.6"/><rect x="9.4" y="5" width="2.4" height="8.6"/><rect x="14.2" y="5" width="2.4" height="8.6"/><rect x="18" y="5" width="2.4" height="8.6"/></g>',
+  fifteens:'<rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#3f8cff"/><rect x="4.8" y="4.8" width="6.2" height="6.2" rx="1.4" fill="#fff"/><rect x="12.9" y="4.8" width="6.2" height="6.2" rx="1.4" fill="#fff" opacity=".55"/><rect x="4.8" y="12.9" width="6.2" height="6.2" rx="1.4" fill="#fff" opacity=".55"/><text x="7.9" y="9.6" font-size="5" font-weight="700" text-anchor="middle" fill="#0e6fb8" font-family="Arial">7</text>',
+  memory:'<rect x="3" y="4" width="10.5" height="14.5" rx="1.8" fill="#7719aa"/><rect x="10.5" y="5.5" width="10.5" height="14.5" rx="1.8" fill="#fff" stroke="#8a99a8"/><circle cx="15.7" cy="12.7" r="3.1" fill="none" stroke="#c0392b" stroke-width="1.6"/><circle cx="15.7" cy="12.7" r="1" fill="#c0392b"/>',
+  pong:'<rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#0d1b26"/><rect x="4.5" y="8" width="1.8" height="8" rx=".9" fill="#4cc2ff"/><rect x="17.7" y="8" width="1.8" height="8" rx=".9" fill="#ff7b54"/><circle cx="12" cy="12" r="1.7" fill="#fff"/>',
+  video:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#2d3a4a"/><path fill="#fff" d="M10 8.5l6 3.5-6 3.5z"/><path d="M6 4.5v15M18 4.5v15" stroke="#5f7186" stroke-width="1.2"/>',
+  messenger:'<path fill="#3f8cff" d="M12 2.8C6.7 2.8 2.5 6.6 2.5 11.2c0 2.6 1.3 4.9 3.4 6.4v3.6l3.3-1.8c.9.2 1.8.4 2.8.4 5.3 0 9.5-3.8 9.5-8.6S17.3 2.8 12 2.8z"/><g fill="#fff"><circle cx="7.8" cy="11.2" r="1.2"/><circle cx="12" cy="11.2" r="1.2"/><circle cx="16.2" cy="11.2" r="1.2"/></g>',
+  aiassist:'<rect x="4.5" y="7" width="15" height="12" rx="3.5" fill="#3f8cff"/><circle cx="9.2" cy="12.4" r="1.7" fill="#fff"/><circle cx="14.8" cy="12.4" r="1.7" fill="#fff"/><path d="M9.5 16.2c1.6 1 3.4 1 5 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M12 7V4.4" stroke="#3f8cff" stroke-width="1.6"/><circle cx="12" cy="3.4" r="1.4" fill="#e81123"/>',
+  parkour:'<rect x="2.5" y="18.5" width="19" height="2.4" rx="1.2" fill="#8a99a8"/><circle cx="14.2" cy="4.8" r="1.9" fill="#2d3a4a"/><path d="M13.5 7.2l-3.8 2.4-2.9-.8M13.9 8.2l-.6 4-3.4 3 1.5 3.3M13.3 12.2l3.4 1.7 1.9 3" stroke="#e8590c" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  folder:'<path fill="#f0b429" d="M2 5.5C2 4.7 2.7 4 3.5 4h5.2l2 2.6h9.8c.8 0 1.5.7 1.5 1.5V10H2z"/><path fill="#ffd166" d="M2 9.5h20v8.9c0 .9-.7 1.6-1.5 1.6h-17c-.8 0-1.5-.7-1.5-1.6z"/>',
+  img:'<rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="#fff" stroke="#b9c6d8" stroke-width="1.2"/><circle cx="8.3" cy="9.3" r="1.9" fill="#f0b429"/><path fill="#3ddc97" d="M4 18.5l5-6 3.4 3.9 2.6-2.9 5 5z"/>',
+  aud:'<circle cx="12" cy="12" r="9.5" fill="#7719aa"/><path fill="#fff" d="M14.8 5.8v7.4a2.7 2.7 0 1 1-1.6-2.5V8.2l-4 1.1v5.9a2.7 2.7 0 1 1-1.6-2.5V7.6z"/>',
+  vid:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#2d3a4a"/><path fill="#fff" d="M10 8.5l6 3.5-6 3.5z"/>',
+  txt:'<path fill="#fff" stroke="#b9c6d8" stroke-width="1.2" d="M5.5 2.8h8.6L19 7.7V20a1.4 1.4 0 0 1-1.4 1.4H5.5A1.4 1.4 0 0 1 4.1 20V4.2c0-.8.6-1.4 1.4-1.4z"/><path fill="#dfe7f0" d="M14.1 2.8L19 7.7h-4.2a.7.7 0 0 1-.7-.7z"/><g stroke="#7d95b5" stroke-width="1.3" stroke-linecap="round"><path d="M7.3 11.2h9.4M7.3 14.2h9.4M7.3 17.2h6"/></g>',
+  wifi:'<path d="M2.5 9.2C8 4 16 4 21.5 9.2M5.5 12.4c3.8-3.5 9.2-3.5 13 0M8.6 15.6c2-1.8 4.8-1.8 6.8 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="18.6" r="1.7" fill="currentColor"/>',
+  volume:'<path d="M3.5 9.2v5.6h3.6L12 19V5L7.1 9.2z" fill="currentColor"/><path d="M15 8.6a4.8 4.8 0 0 1 0 6.8M17.6 6a8.4 8.4 0 0 1 0 12" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/>',
+  bell:'<path fill="currentColor" d="M12 2.8a6.3 6.3 0 0 0-6.3 6.3c0 4.4-1.6 6-2.4 6.8-.3.3-.1.9.4.9h16.6c.5 0 .7-.6.4-.9-.8-.8-2.4-2.4-2.4-6.8A6.3 6.3 0 0 0 12 2.8z"/><path d="M9.8 18.6a2.3 2.3 0 0 0 4.4 0" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+  bluetooth:'<path d="M7 7.5L17 16.5 12 20.5V3.5L17 7.5 7 16.5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  airplane:'<path fill="currentColor" d="M12 2.5c.7 0 1.2.6 1.2 1.3v5l7.3 4.3v2l-7.3-2.2v4.4l2.6 1.9v1.6L12 19.9l-3.8.9v-1.6l2.6-1.9v-4.4L3.5 15.1v-2l7.3-4.3v-5c0-.7.5-1.3 1.2-1.3z"/>',
+  moon:'<path fill="currentColor" d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8 8.5 8.5 0 1 0 20.2 14.5z"/>',
+  battery:'<rect x="2.5" y="8" width="16" height="8.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4.2" y="9.7" width="9" height="5.2" rx=".8" fill="currentColor"/><path d="M20.5 10.8v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  sun:'<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  gear:'<path fill="currentColor" d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6zm9 4.9v-3l-2.6-.5a6.7 6.7 0 0 0-.8-1.9l1.5-2.2-2.1-2.1-2.2 1.5a6.7 6.7 0 0 0-1.9-.8L12.5 2h-3l-.5 2.5a6.7 6.7 0 0 0-1.9.8L4.9 3.8 2.8 5.9l1.5 2.2a6.7 6.7 0 0 0-.8 1.9L1 10.5v3l2.5.5c.2.7.4 1.3.8 1.9l-1.5 2.2 2.1 2.1 2.2-1.5c.6.4 1.2.6 1.9.8l.5 2.5h3l.5-2.5c.7-.2 1.3-.4 1.9-.8l2.2 1.5 2.1-2.1-1.5-2.2c.4-.6.6-1.2.8-1.9z"/>',
+  power:'<path d="M12 3v8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7 6.2a7.5 7.5 0 1 0 10 0" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/>',
+  globe:'<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.8 12h18.4M12 2.8c-2.7 2.4-4 5.6-4 9.2s1.3 6.8 4 9.2c2.7-2.4 4-5.6 4-9.2s-1.3-6.8-4-9.2z" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  link:'<path d="M9.5 14.5l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 7.2l1.8-1.8a4.2 4.2 0 0 1 6 6L17 13.2M13 16.8l-1.8 1.8a4.2 4.2 0 0 1-6-6L7 10.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  monitor:'<rect x="2.5" y="3.5" width="19" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="5" y="6" width="14" height="8" rx=".9" fill="#3f8cff" opacity=".85"/><path d="M9 20.5h6M12 16.8v3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  note:'<path fill="currentColor" d="M14 3.2c.4 2.5 2.2 3.2 4.2 2.7v2.4c-1.5.4-3-.1-4.2-1.1v7.4a3.4 3.4 0 1 1-2-3.1V3.2z"/><circle cx="12" cy="15.8" r="3.4" fill="currentColor"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.3 15.3l5.2 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  download:'<path d="M12 3.5v10.5M7.5 10.5L12 15l4.5-4.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 18.5h15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+};
+function aicon(id,size){
+  const s=ICONS[id];
+  if(s)return '<svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"'+(size?` style="width:${size}px;height:${size}px"`:'')+'>'+s+'</svg>';
+  const a=AppRegistry[id];
+  return a?a.icon:'📄';
+}
+
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -633,6 +747,7 @@ function defaultState(){
     fs:defaultFS(), recent:[], positions:{},
     pinned:['explorer','edge','notepad','calc','settings','store','paint','terminal','photos','media','clocks','g2048','mines','solitaire','snake','ttt'],
     installed:[], records:{g2048:0,snake:0,ttt:0}, qs:{wifi:true,bt:false,air:false,night:false,vol:65,bright:100},
+    ai:{provider:'openai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:''},
   };
 }
 let state;
@@ -692,13 +807,14 @@ const FS={
   isBinPath:path=>FS.norm(path).length===1&&FS.norm(path)[0]==='Корзина',
 };
 function iconFor(node){
-  if(node.type==='folder')return node.name==='Корзина'?'🗑️':'📁';
-  if(node.ext==='img')return '🖼️';if(node.ext==='aud')return '🎵';if(node.ext==='vid')return '🎬';
+  if(!node)return ICONS.txt;
+  if(node.type==='folder')return node.name==='Корзина'?ICONS.bin:ICONS.folder;
+  if(node.ext==='img')return ICONS.img;if(node.ext==='aud')return ICONS.aud;if(node.ext==='vid')return ICONS.vid;
   const c=node.content||'';
-  if(c.startsWith('data:image'))return '🖼️';
-  if(c.startsWith('data:audio'))return '🎵';
-  if(c.startsWith('data:video'))return '🎬';
-  return '📄';
+  if(c.startsWith('data:image'))return ICONS.img;
+  if(c.startsWith('data:audio'))return ICONS.aud;
+  if(c.startsWith('data:video'))return ICONS.vid;
+  return ICONS.txt;
 }
 function pushRecent(path,name,icon){state.recent=state.recent.filter(r=>r.path.join('/')!==path.join('/'));state.recent.unshift({path:[...path],name,icon});state.recent=state.recent.slice(0,8);save()}
 
@@ -779,7 +895,7 @@ const WM={
     const win=el('div','window opening');
     win.style.cssText=`left:${x}px;top:${y}px;width:${wv}px;height:${vh}px;z-index:${++WM.z}`;
     win.innerHTML=`
-      <div class="titlebar"><span class="t-icon">${app.icon}</span><span class="t-title">${esc(app.name)}</span>
+      <div class="titlebar"><span class="t-icon">${aicon(appId,15)}</span><span class="t-title">${esc(app.name)}</span>
         <div class="win-controls">
           <button class="wc-min" title="Свернуть">🗕</button>
           <button class="wc-max" title="Развернуть">🗖</button>
@@ -945,7 +1061,7 @@ const Taskbar={
       const app=AppRegistry[id];if(!app)return;
       const isRun=running.includes(id);
       const focused=WM.active&&WM.wins[WM.active]&&WM.wins[WM.active].appId===id&&!WM.wins[WM.active].minimized;
-      const b=el('button','tb-btn'+(isRun?' running':'')+(focused?' focused':''),`<span>${app.icon}</span>`);
+      const b=el('button','tb-btn'+(isRun?' running':'')+(focused?' focused':''),`<span>${aicon(id,21)}</span>`);
       b.title=app.name;
       b.addEventListener('click',()=>{
         const open=WM.list().filter(w=>w.appId===id);
@@ -1006,7 +1122,7 @@ const StartMenu={
     }
     ids.forEach(id=>{
       const a=AppRegistry[id];
-      const d=el('div','sm-app',`<span class="ic">${a.icon}</span><span>${esc(a.name)}</span>`);
+      const d=el('div','sm-app',`<span class="ic">${aicon(id,22)}</span><span>${esc(a.name)}</span>`);
       d.onclick=()=>{StartMenu.hide();WM.open(id)};
       d.oncontextmenu=e=>{e.preventDefault();ctxMenu(e.clientX,e.clientY,[
         {label:'Открепить от «Пуска»',icon:'📌',action:()=>{state.pinned=state.pinned.filter(x=>x!==id);save();this.render()}},
@@ -1018,7 +1134,7 @@ const StartMenu={
     const reco=$('#sm-reco');reco.innerHTML='';
     if(!state.recent.length)reco.innerHTML='<div class="ex-empty" style="grid-column:1/-1">Пока нет недавних файлов</div>';
     state.recent.slice(0,6).forEach(r=>{
-      const d=el('div','reco-item',`<span class="ic">${r.icon}</span><div>${esc(r.name)}<small>${esc(FS.pathStr(r.path.slice(0,-1)))}</small></div>`);
+      const d=el('div','reco-item',`<span class="ic">${iconFor(FS.get(r.path))}</span><div>${esc(r.name)}<small>${esc(FS.pathStr(r.path.slice(0,-1)))}</small></div>`);
       d.onclick=()=>{StartMenu.hide();openNode(r.path.slice(0,-1),r.name)};
       reco.appendChild(d);
     });
@@ -1100,6 +1216,17 @@ const Desktop={
       auto++;
       d.addEventListener('mousedown',e=>Desktop.iconMouseDown(e,d,name));
       d.addEventListener('dblclick',()=>openNode(['Рабочий стол'],name));
+      if(node.type==='folder'){
+        d.addEventListener('dragover',e=>{if(dropTargetCheck(e)){e.preventDefault();e.stopPropagation();d.classList.add('ex-drop')}});
+        d.addEventListener('dragleave',()=>d.classList.remove('ex-drop'));
+        d.addEventListener('drop',e=>{
+          if(node.type!=='folder')return;
+          e.preventDefault();e.stopPropagation();d.classList.remove('ex-drop');
+          if(e.dataTransfer.files&&e.dataTransfer.files.length){ingestFiles(['Рабочий стол',name],e.dataTransfer.files);return}
+          const data=dragPayload(e);
+          if(data)moveNode(data.path,data.name,['Рабочий стол',name]);
+        });
+      }
       d.addEventListener('contextmenu',e=>{
         e.preventDefault();e.stopPropagation();
         if(!Desktop.sel.has(name)){if(!e.shiftKey)Desktop.sel=new Set();Desktop.sel.add(name);Desktop.paintSel()}
@@ -1148,6 +1275,21 @@ const Desktop={
           return;
         }
       }
+      const wEl=t&&t.closest?t.closest('.win'):null;
+      if(wEl){
+        const ww=Object.values(WM.wins).find(x=>x.el===wEl);
+        if(ww&&(ww.appId==='explorer'||ww.appId==='bin')){
+          const dest=ww.appId==='bin'?null:(ww.data.path||[]);
+          let cnt=0;
+          items.forEach(o=>{
+            if(ww.appId==='bin'){if(FS.remove(['Рабочий стол',o.n]))cnt++}
+            else if(moveNode(['Рабочий стол'],o.n,dest))cnt++;
+          });
+          if(cnt)toast(ww.appId==='bin'?'Удалено в корзину':'Перемещено в папку',(ww.appId==='bin'?'Корзина':FS.pathStr(dest))+' • элементов: '+cnt,ww.appId==='bin'?'🗑️':'📁');
+          Desktop.sel=new Set();Desktop.render();refreshAll();
+          return;
+        }
+      }
       const cont=$('#desktop-icons');
       items.forEach(o=>{
         state.positions[o.n]=[
@@ -1188,6 +1330,14 @@ $('#desktop-icons').addEventListener('mousedown',e=>{
 $('#desktop').addEventListener('click',e=>{
   if(e.target.closest('.desk-icon'))return;
   Desktop.sel=new Set();Desktop.paintSel();
+});
+$('#desktop').addEventListener('dragover',e=>{if(dropTargetCheck(e))e.preventDefault()});
+$('#desktop').addEventListener('drop',e=>{
+  if(!dropTargetCheck(e))return;
+  e.preventDefault();
+  if(e.dataTransfer.files&&e.dataTransfer.files.length){ingestFiles(['Рабочий стол'],e.dataTransfer.files);return}
+  const data=dragPayload(e);
+  if(data&&moveNode(data.path,data.name,['Рабочий стол'])){Desktop.sel=new Set();Desktop.render()}
 });
 $('#desktop').addEventListener('contextmenu',e=>{
   if(e.target.closest('.desk-icon'))return;
@@ -1279,32 +1429,35 @@ function extKind(fname){
   if(VID_EXT.includes(e))return 'vid';
   return 'txt';
 }
+function ingestFiles(targetPath,files){
+  [...files].forEach(f=>{
+    if(f.size>3.5*1048576){toast('Файл слишком большой',f.name+' — лимит 3.5 МБ (localStorage)','⚠️');return}
+    const kind=extKind(f.name);
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const content=reader.result;
+      const dir=FS.get(targetPath);if(!dir)return;
+      const nm=FS.unique(dir,f.name);
+      dir.children[nm]=fileNode(content,kind,nm);
+      save();refreshAll();
+      toast('Файл загружен',nm+' → '+FS.pathStr(targetPath),'⬆️');
+    };
+    reader.onerror=()=>toast('Ошибка чтения',f.name,'⚠️');
+    if(kind==='txt'&&!f.name.match(/\.(png|jpe?g|gif|webp|svg|bmp|ico|mp3|wav|ogg|m4a|flac|aac|mp4|webm|mov|mkv)$/i))reader.readAsText(f);
+    else reader.readAsDataURL(f);
+  });
+}
 function uploadFiles(targetPath){
   const inp=$('#file-uploader');
   inp.value='';
-  inp.onchange=()=>{
-    const files=[...inp.files];if(!files.length)return;
-    let ok=0;
-    let pending=files.length;
-    files.forEach(f=>{
-      if(f.size>3.5*1048576){toast('Файл слишком большой',f.name+' — лимит 3.5 МБ (localStorage)','⚠️');if(--pending===0&&ok)0;return}
-      const kind=extKind(f.name);
-      const reader=new FileReader();
-      reader.onload=()=>{
-        const content=reader.result;
-        const dir=FS.get(targetPath);if(!dir){return}
-        const nm=FS.unique(dir,f.name);
-        dir.children[nm]=fileNode(content,kind,nm);
-        ok++;
-        save();refreshAll();
-        toast('Файл загружен',nm+' → '+FS.pathStr(targetPath),'⬆️');
-      };
-      reader.onerror=()=>toast('Ошибка чтения',f.name,'⚠️');
-      if(kind==='txt'&&!f.name.match(/\.(png|jpe?g|gif|webp|svg|bmp|ico|mp3|wav|ogg|m4a|flac|aac|mp4|webm|mov|mkv)$/i))reader.readAsText(f);
-      else reader.readAsDataURL(f);
-    });
-  };
+  inp.onchange=()=>{const files=[...inp.files];if(files.length)ingestFiles(targetPath,files)};
   inp.click();
+}
+function dragPayload(e){
+  try{const j=JSON.parse(e.dataTransfer.getData('text/webos'));return (j&&j.name)?j:null}catch(_){return null}
+}
+function dropTargetCheck(e){
+  try{return [...(e.dataTransfer.types||[])].some(t=>t==='text/webos'||t==='Files')}catch(_){return false}
 }
 function downloadNode(path){
   const node=FS.get(path);if(!node||node.type!=='file')return;
@@ -1362,6 +1515,12 @@ $('#login-btn').addEventListener('click',()=>{
   $('#loginscreen').classList.add('hidden');
   sessionActive=true;
   toast('С возвращением!','Вы вошли как '+state.user.name,'👋');
+  const hm=location.hash.match(/#chat=([\w-]+)/);
+  if(hm){
+    const code=hm[1];
+    try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    setTimeout(()=>WM.open('messenger',{active:code==='local'?'local':'room-'+code}),400);
+  }
 });
 addEventListener('keydown',e=>{
   if(!sessionActive){
@@ -1388,7 +1547,7 @@ const AltTab={
     if(wins.length<2)return;
     const box=$('#alttab');
     if(box.classList.contains('hidden'))this.idx=1;else this.idx=(this.idx+1)%wins.length;
-    box.innerHTML=wins.map((w,i)=>`<div class="at-item${i===this.idx?' sel':''}"><span class="ic">${AppRegistry[w.appId].icon}</span>${esc(w.title)}</div>`).join('');
+    box.innerHTML=wins.map((w,i)=>`<div class="at-item${i===this.idx?' sel':''}"><span class="ic">${aicon(w.appId)}</span>${esc(w.title)}</div>`).join('');
     box.classList.remove('hidden');
     this._wins=wins;
   },
@@ -1409,13 +1568,13 @@ const AppRegistry={};
 function refreshAll(){Desktop.render();WM.list().forEach(w=>{if(w.rerender)w.rerender()})}
 
 /* ---------- Проводник ---------- */
-const SIDE_LINKS=[['Рабочий стол','🖥️'],['Документы','📄'],['Загрузки','⬇️'],['Изображения','🖼️'],['Музыка','🎵'],['Видео','🎬'],['Корзина','🗑️']];
+const SIDE_LINKS=[['Рабочий стол','monitor'],['Документы','txt'],['Загрузки','download'],['Изображения','img'],['Музыка','aud'],['Видео','vid'],['Корзина','bin']];
 function moveNode(fromPath,name,targetPath){
   if(fromPath.join('/')===targetPath.join('/'))return false;
-  const src=FS.get(fromPath,name);if(!src)return false;
+  const src=FS.get([...fromPath,name]);if(!src)return false;
   const dir=FS.get(targetPath);if(!dir||dir.type!=='folder')return false;
   const nm=FS.unique(dir,name);
-  delete FS.get(fromPath.slice(0,-1)).children[name];
+  delete FS.get(fromPath).children[name];
   src.name=nm;dir.children[nm]=src;save();
   refreshAll();return true;
 }
@@ -1459,13 +1618,13 @@ AppRegistry.explorer={
       });
       side.innerHTML='<div class="side-head">Быстрый доступ</div>';
       SIDE_LINKS.forEach(([nm,ic])=>{
-        const it=el('div','side-item'+(D.path.length===1&&D.path[0]===nm?' active':''),`<span>${ic}</span><span>${nm}</span>`);
+        const it=el('div','side-item'+(D.path.length===1&&D.path[0]===nm?' active':''),`<span class="side-ic">${ICONS[ic]||''}</span><span>${nm}</span>`);
         it.onclick=()=>nav([nm]);
         it.addEventListener('dragover',e=>e.preventDefault());
         it.addEventListener('drop',e=>{e.preventDefault();dropData(e,[nm])});
         side.appendChild(it);
       });
-      const pc=el('div','side-item'+(!D.path.length?' active':''),'<span>💽</span><span>Этот компьютер (C:)</span>');
+      const pc=el('div','side-item'+(!D.path.length?' active':''),`<span class="side-ic">${ICONS.monitor}</span><span>Этот компьютер (C:)</span>`);
       pc.onclick=()=>nav([]);side.appendChild(pc);
       files.innerHTML='';
       files.classList.toggle('list',D.view==='list');
@@ -1538,7 +1697,11 @@ AppRegistry.explorer={
     $('.tb-round[data-a=upload]',w.body).addEventListener('click',()=>uploadFiles([...D.path]));
     files.addEventListener('dragover',e=>{e.preventDefault();files.classList.add('ex-drop')});
     files.addEventListener('dragleave',()=>files.classList.remove('ex-drop'));
-    files.addEventListener('drop',e=>{e.preventDefault();files.classList.remove('ex-drop');dropData(e,[...D.path])});
+    files.addEventListener('drop',e=>{
+      e.preventDefault();files.classList.remove('ex-drop');
+      if(e.dataTransfer.files&&e.dataTransfer.files.length){ingestFiles([...D.path],e.dataTransfer.files);return}
+      dropData(e,[...D.path]);
+    });
     if(opts.select)D.sel=opts.select;
     render();
   },
@@ -1726,12 +1889,14 @@ AppRegistry.edge={
   name:'Microsoft Edge',icon:'🌐',w:940,h:600,
   render(w){
     const D=w.data;
-    D.tabs=[{id:1,title:'Новая вкладка',page:{t:'new'}}];
+    D.tabs=[{id:1,title:'Новая вкладка',page:{t:'new'},hist:[{page:{t:'new'},title:'Новая вкладка'}],hi:0}];
     D.nextTab=2;D.act=1;
     w.body.innerHTML=`
       <div class="edge-tabs"></div>
       <div class="edge-bar">
         <button class="tb-round" data-a="back" title="Назад">←</button>
+        <button class="tb-round" data-a="fwd" title="Вперёд">→</button>
+        <button class="tb-round" data-a="home" title="Главная">⌂</button>
         <input class="field edge-addr" placeholder="Поиск или адрес" style="border-radius:16px">
         <button class="tb-round" data-a="fav" title="Избранное">⭐</button>
       </div>
@@ -1741,7 +1906,7 @@ AppRegistry.edge={
     function renderTabs(){
       tabsEl.innerHTML='';
       D.tabs.forEach(t=>{
-        const tab=el('div','edge-tab'+(t.id===D.act?' active':''),`<span>${t.page.t==='new'?'🌐':'📄'}</span><span style="overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</span><span class="x">✕</span>`);
+        const tab=el('div','edge-tab'+(t.id===D.act?' active':''),`<span>${t.page.t==='web'?aicon("globe",13):'<svg class="ic-svg" viewBox="0 0 24 24">${ICONS.txt}</svg>'}</span><span style="overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</span><span class="x">✕</span>`);
         tab.addEventListener('click',e=>{
           if(e.target.classList.contains('x')){
             if(D.tabs.length===1){WM.close(w.id);return}
@@ -1756,25 +1921,34 @@ AppRegistry.edge={
       plus.addEventListener('click',()=>{D.tabs.push({id:D.nextTab,title:'Новая вкладка',page:{t:'new'}});D.act=D.nextTab;D.nextTab++;renderAll()});
       tabsEl.appendChild(plus);
     }
+    function navTab(t,page,title){
+      if(!t.hist)t.hist=[{page:t.page,title:t.title}];
+      t.hist=t.hist.slice(0,t.hi+1);
+      t.hist.push({page,title});
+      t.hi=t.hist.length-1;
+      t.page=page;t.title=title;
+      renderAll();
+    }
     function pageHTML(p){
-      if(p.t==='new')return `<div class="edge-page"><div class="edge-logo">🌐</div>
+      if(p.t==='new')return `<div class="edge-page"><div class="edge-logo">${aicon('globe')}</div>
           <div style="text-align:center;font-size:22px;font-weight:600">Microsoft Edge</div>
-          <form class="edge-search"><input id="edge-q" placeholder="Поиск в интернете (локальный)" autocomplete="off"><button>🔍</button></form>
-          <div class="edge-links">${Object.entries(SITES).map(([k,s])=>`<div class="edge-link" data-site="${k}"><span class="ic">${s.icon}</span>${s.title}<br><small style="color:var(--text-sec)">${k}</small></div>`).join('')}</div>
+          <form class="edge-search"><input id="edge-q" placeholder="Поиск в интернете или адрес сайта" autocomplete="off"><button><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.search}</svg></button></form>
+          <div class="edge-links">${Object.entries(SITES).map(([k,s])=>`<div class="edge-link" data-site="${k}"><span class="ic">${aicon('globe')}</span>${s.title}<br><small style="color:var(--text-sec)">${k}</small></div>`).join('')}</div>
           <h3 style="margin:26px 0 12px;font-size:14px">Сайты в интернете</h3>
           <div class="edge-links">
-            <div class="edge-link" data-web="https://ru.wikipedia.org/wiki/Windows_11"><span class="ic">📚</span>Википедия<br><small style="color:var(--text-sec)">ru.wikipedia.org</small></div>
-            <div class="edge-link" data-web="https://example.com"><span class="ic">🧪</span>Example.com<br><small style="color:var(--text-sec)">тестовая страница</small></div>
-            <div class="edge-link" data-web="https://www.openstreetmap.org/export/embed.html?bbox=37.3%2C55.5%2C38.2%2C55.95"><span class="ic">🗺️</span>Карта Москвы<br><small style="color:var(--text-sec)">OpenStreetMap</small></div>
-            <div class="edge-link" data-web="https://ru.wikipedia.org/w/index.php?search=Windows+11"><span class="ic">🔍</span>Поиск в Википедии<br><small style="color:var(--text-sec)">введите запрос в адресной строке</small></div>
+            <div class="edge-link" data-web="https://www.google.com/search?igu=1"><span class="ic">${aicon('globe')}</span>Google<br><small style="color:var(--text-sec)">поиск в интернете</small></div>
+            <div class="edge-link" data-web="https://ru.wikipedia.org/wiki/Windows_11"><span class="ic">${aicon('globe')}</span>Википедия<br><small style="color:var(--text-sec)">ru.wikipedia.org</small></div>
+            <div class="edge-link" data-web="https://example.com"><span class="ic">${aicon('globe')}</span>Example.com<br><small style="color:var(--text-sec)">тестовая страница</small></div>
+            <div class="edge-link" data-web="https://www.openstreetmap.org/export/embed.html?bbox=37.3%2C55.5%2C38.2%2C55.95"><span class="ic">${aicon('globe')}</span>Карта Москвы<br><small style="color:var(--text-sec)">OpenStreetMap</small></div>
+            <div class="edge-link" data-web="https://ru.wikipedia.org/w/index.php?search=Windows+11"><span class="ic">${aicon('globe')}</span>Поиск в Википедии<br><small style="color:var(--text-sec)">введите запрос в адресной строке</small></div>
           </div></div>`;
       if(p.t==='search')return `<div class="edge-page"><div style="font-size:14px;color:var(--text-sec)">Результаты для: <b>${esc(p.q)}</b></div>
-          <div class="edge-links" style="grid-template-columns:1fr;margin-top:20px">${Object.entries(SITES).map(([k,s])=>`<div class="edge-link" data-site="${k}" style="text-align:left;cursor:pointer"><span class="ic" style="display:inline;margin-right:8px">${s.icon}</span><b>${s.title}</b> — ${k}<br><small style="color:var(--text-sec)">Найдено по запросу «${esc(p.q)}»: статьи, обзоры, материалы…</small></div>`).join('')}</div></div>`;
+          <div class="edge-links" style="grid-template-columns:1fr;margin-top:20px">${Object.entries(SITES).map(([k,s])=>`<div class="edge-link" data-site="${k}" style="text-align:left;cursor:pointer"><span class="ic" style="display:inline;margin-right:8px">${aicon('globe')}</span><b>${s.title}</b> — ${k}<br><small style="color:var(--text-sec)">Найдено по запросу «${esc(p.q)}»: статьи, обзоры, материалы…</small></div>`).join('')}</div></div>`;
       if(p.t==='site'){const s=SITES[p.site];
-        return `<div class="edge-page"><div class="edge-logo">${s.icon}</div><div style="text-align:center;color:var(--text-sec);font-size:12px;margin-bottom:14px">${p.site}</div>${s.html}<p style="margin-top:26px;text-align:center"><button class="btn" data-a="home">← На главную</button></p></div>`;}
-      if(p.t==='fav')return `<div class="edge-page"><h2>⭐ Избранное</h2><div class="edge-links">${Object.entries(SITES).map(([k,s])=>`<div class="edge-link" data-site="${k}"><span class="ic">${s.icon}</span>${s.title}</div>`).join('')}</div></div>`;
+        return `<div class="edge-page"><div class="edge-logo">${aicon('globe')}</div><div style="text-align:center;color:var(--text-sec);font-size:12px;margin-bottom:14px">${p.site}</div>${s.html}<p style="margin-top:26px;text-align:center"><button class="btn" data-a="home">← На главную</button></p></div>`;}
+      if(p.t==='fav')return `<div class="edge-page"><h2>⭐ Избранное</h2><div class="edge-links">${Object.entries(SITES).map(([k,s])=>`<div class="edge-link" data-site="${k}"><span class="ic">${aicon('globe')}</span>${s.title}</div>`).join('')}</div></div>`;
       if(p.t==='web')return `<div class="edge-web-wrap">
-          <div class="edge-warn"><span>🌐 ${esc(p.url)}</span><span style="flex:1"></span><span style="opacity:.8">Некоторые сайты запрещают встраивание</span><button data-a="ext">Открыть в новом окне ↗</button><button data-a="reload">⟳</button></div>
+          <div class="edge-warn"><span style="display:inline-flex;align-items:center;gap:5px">${aicon('globe',13)} ${esc(p.url)}</span><span style="flex:1"></span><span style="opacity:.8">Некоторые сайты запрещают встраивание</span><button data-a="ext">Открыть в новом окне ↗</button><button data-a="reload">⟳</button></div>
           <iframe class="edge-frame" src="${esc(p.url)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
         </div>`;
       return '';
@@ -1788,19 +1962,20 @@ AppRegistry.edge={
       const t=D.tabs.find(x=>x.id===D.act);if(!t)return;
       body.innerHTML=pageHTML(t.page);
       addr.value=t.page.t==='search'?t.page.q:t.page.t==='site'?t.page.site:t.page.t==='web'?t.page.url:'';
+      $('.tb-round[data-a=back]',w.body).disabled=!(t.hist&&t.hi>0);
+      $('.tb-round[data-a=fwd]',w.body).disabled=!(t.hist&&t.hi<t.hist.length-1);
       const q=$('#edge-q',body);
       if(q){q.closest('form').addEventListener('submit',e=>{
         e.preventDefault();
         const v=q.value.trim();if(!v)return;
         const u=normalizeUrl(v);
-        if(u){t.page={t:'web',url:u};t.title=u.replace(/^https?:\/\//,'');}
-        else{t.page={t:'search',q:v};t.title='Поиск: '+v}
-        renderAll();
+        if(u)navTab(t,{t:'web',url:u},u.replace(/^https?:\/\//,''));
+        else navTab(t,{t:'web',url:'https://www.google.com/search?igu=1&q='+encodeURIComponent(v)},'Поиск: '+v);
       })}
-      $$('[data-site]',body).forEach(l=>l.addEventListener('click',()=>{t.page={t:'site',site:l.dataset.site};t.title=SITES[l.dataset.site].title;renderAll()}));
-      $$('[data-web]',body).forEach(l=>l.addEventListener('click',()=>{t.page={t:'web',url:l.dataset.web};t.title=l.dataset.web.replace(/^https?:\/\//,'');renderAll()}));
+      $$('[data-site]',body).forEach(l=>l.addEventListener('click',()=>navTab(t,{t:'site',site:l.dataset.site},SITES[l.dataset.site].title)));
+      $$('[data-web]',body).forEach(l=>l.addEventListener('click',()=>navTab(t,{t:'web',url:l.dataset.web},l.dataset.web.replace(/^https?:\/\//,''))));
       const home=$('[data-a=home]',body);
-      if(home)home.addEventListener('click',()=>{t.page={t:'new'};t.title='Новая вкладка';renderAll()});
+      if(home)home.addEventListener('click',()=>navTab(t,{t:'new'},'Новая вкладка'));
       const ext=$('[data-a=ext]',body);
       if(ext)ext.addEventListener('click',()=>window.open(t.page.url,'_blank','noopener'));
       const rl=$('[data-a=reload]',body);
@@ -1813,16 +1988,17 @@ AppRegistry.edge={
     }
     function renderAll(){renderTabs();renderContent()}
     $('[data-a=fav]',w.body).addEventListener('click',()=>{const t=D.tabs.find(x=>x.id===D.act);t.page={t:'fav'};t.title='Избранное';renderAll()});
-    $('.tb-round[data-a=back]',w.body).addEventListener('click',()=>{const t=D.tabs.find(x=>x.id===D.act);t.page={t:'new'};t.title='Новая вкладка';renderAll()});
+    $('.tb-round[data-a=back]',w.body).addEventListener('click',()=>{const t=D.tabs.find(x=>x.id===D.act);if(t&&t.hist&&t.hi>0){t.hi--;t.page=t.hist[t.hi].page;t.title=t.hist[t.hi].title;renderAll()}});
+    $('.tb-round[data-a=fwd]',w.body).addEventListener('click',()=>{const t=D.tabs.find(x=>x.id===D.act);if(t&&t.hist&&t.hi<t.hist.length-1){t.hi++;t.page=t.hist[t.hi].page;t.title=t.hist[t.hi].title;renderAll()}});
+    $('.tb-round[data-a=home]',w.body).addEventListener('click',()=>{const t=D.tabs.find(x=>x.id===D.act);navTab(t,{t:'new'},'Новая вкладка')});
     addr.addEventListener('keydown',e=>{
       if(e.key!=='Enter')return;
       const v=addr.value.trim();if(!v)return;
       const t=D.tabs.find(x=>x.id===D.act);
       const u=normalizeUrl(v);
-      if(u){t.page={t:'web',url:u};t.title=u.replace(/^https?:\/\//,'')}
-      else if(SITES[v]||SITES[v+'.ru']){const k=SITES[v]?v:v+'.ru';t.page={t:'site',site:k};t.title=SITES[k].title}
-      else{t.page={t:'search',q:v};t.title='Поиск: '+v}
-      renderAll();
+      if(u)navTab(t,{t:'web',url:u},u.replace(/^https?:\/\//,''));
+      else if(SITES[v]||SITES[v+'.ru']){const k=SITES[v]?v:v+'.ru';navTab(t,{t:'site',site:k},SITES[k].title)}
+      else navTab(t,{t:'web',url:'https://www.google.com/search?igu=1&q='+encodeURIComponent(v)},'Поиск: '+v);
     });
     renderAll();
   },
@@ -2205,7 +2381,7 @@ AppRegistry.media={
       list.innerHTML='';
       D.playlist.forEach((t,i)=>{
         const dur=t.data?'файл':MELODIES[t.idx].notes.reduce((s,n)=>s+n[1],0).toFixed(1)+' c';
-        const r=el('div','mp-track'+(i===D.cur?' active':''),`<span>${t.icon} ${esc(t.name)}</span><small>${dur}</small>`);
+        const r=el('div','mp-track'+(i===D.cur?' active':''),`<span style="display:inline-flex;align-items:center;gap:7px"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.note}</svg> ${esc(t.name)}</span><small>${dur}</small>`);
         r.addEventListener('click',()=>selectTrack(i));
         list.appendChild(r);
       });
@@ -2441,12 +2617,13 @@ const STORE_CATALOG=[
   {id:'pong',icon:'🏓',name:'Пинг-понг',desc:'Теннис против ИИ'},
   {id:'messenger',icon:'💬',name:'Мессенджер',desc:'Чаты с контактами и ИИ'},
   {id:'aiassist',icon:'🤖',name:'ИИ-Ассистент',desc:'Помощник по системе'},
+  {id:'parkour',icon:'parkour',name:'3D Паркур',desc:'Бесконечный раннер с прыжками и полосами'},
 ];
 AppRegistry.store={
   name:'Магазин',icon:'🛍️',w:820,h:560,
   render(w){
     w.body.innerHTML=`<div class="pad">
-      <div class="store-hero"><h2 style="font-size:22px;margin-bottom:6px">🛍️ Microsoft Store</h2><div style="opacity:.85;font-size:13px">Приложения для Web OS 11 • установка в один клик</div></div>
+      <div class="store-hero"><h2 style="font-size:22px;margin-bottom:6px">${aicon('store',24)} Microsoft Store</h2><div style="opacity:.85;font-size:13px">Приложения для Web OS 11 • установка в один клик</div></div>
       <div class="store-grid"></div></div>`;
     const grid=$('.store-grid',w.body);
     w.rerender=()=>render();
@@ -2454,7 +2631,7 @@ AppRegistry.store={
       grid.innerHTML='';
       STORE_CATALOG.forEach(a=>{
         const installed=state.installed.includes(a.id);
-        const card=el('div','store-app',`<span class="ic">${a.icon}</span><span class="nm">${esc(a.name)}</span><span class="ds">${esc(a.desc)}</span>`);
+        const card=el('div','store-app',`<span class="ic">${aicon(a.id,34)}</span><span class="nm">${esc(a.name)}</span><span class="ds">${esc(a.desc)}</span>`);
         const btn=el('button','btn'+(installed?'':' primary'),installed?'✓ Установлено':'Установить');
         btn.addEventListener('click',()=>{
           if(installed)return;
@@ -2627,6 +2804,7 @@ AppRegistry.g2048={
           const r=isRow?k:rev;
           const c=isRow?rev:k;
           const t=i<arr.length?arr[i]:null;
+          if(t){t.r=r;t.c=c}
           if(grid[r*4+c]!==t)moved=true;
           grid[r*4+c]=t;
         }
@@ -2779,6 +2957,24 @@ AppRegistry.solitaire={
     let stock,waste,founds,tableau,zTop=1,drag=null,undoStack;
     const cardEls=new Map();
     const rankOf=r=>RANKS.indexOf(r);
+    const SUIT_PATH={
+      '♠':'M12 2C9.2 6.6 4 8.9 4 13a3.9 3.9 0 0 0 6.9 2.5c-.2 2.1-1 3.7-2.3 5h6.8c-1.3-1.3-2.1-2.9-2.3-5A3.9 3.9 0 0 0 20 13c0-4.1-5.2-6.4-8-11z',
+      '♥':'M12 21.3 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.3z',
+      '♦':'M12 1.6 19.2 12 12 22.4 4.8 12z',
+      '♣':'M12 2a3.6 3.6 0 0 0-3.4 4.8A3.6 3.6 0 1 0 10 13.4c-.2 2.9-1 4.9-2.5 6.6h9c-1.5-1.7-2.3-3.7-2.5-6.6a3.6 3.6 0 1 0 1.4-6.6A3.6 3.6 0 0 0 12 2z',
+    };
+    const PIPS={1:[[50,50]],2:[[50,10],[50,90,1]],3:[[50,10],[50,50],[50,90,1]],4:[[25,10],[75,10],[25,90,1],[75,90,1]],5:[[25,10],[75,10],[50,50],[25,90,1],[75,90,1]],6:[[25,10],[75,10],[25,50],[75,50],[25,90,1],[75,90,1]],7:[[25,10],[75,10],[50,30],[25,50],[75,50],[25,90,1],[75,90,1]],8:[[25,10],[75,10],[50,30],[25,50],[75,50],[50,70,1],[25,90,1],[75,90,1]],9:[[25,10],[75,10],[25,37],[75,37],[50,50],[25,63,1],[75,63,1],[25,90,1],[75,90,1]],10:[[25,10],[75,10],[50,23],[25,37],[75,37],[25,63,1],[75,63,1],[50,77,1],[25,90,1],[75,90,1]]};
+    const FIG_PATH={K:'M2.5 8.5l5.5 3.4L12 4.5l4 7.4 5.5-3.4-1.6 8.9H4.1zM4 19h16v2.4H4z',Q:'M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.9l5.4-.8z',J:'M12 2.2l8 3v6.2c0 5-3.4 8.7-8 11.1-4.6-2.4-8-6.1-8-11.1V5.2z'};
+    const suitSVG=(s,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="${SUIT_PATH[s]}"/></svg>`;
+    const figSVG=r=>`<svg viewBox="0 0 24 24" fill="currentColor"><path d="${FIG_PATH[r]}"/></svg>`;
+    function cardFace(c){
+      if(!c.up)return '';
+      const corner=`<div class="cr">${c.r}${suitSVG(c.s)}</div><div class="cr br">${c.r}${suitSVG(c.s)}</div>`;
+      if(c.ri>=10)return corner+`<div class="cfig">${figSVG(c.r)}<b>${c.r}</b></div>`;
+      if(c.ri===0)return corner+`<div class="cpips"><span class="pip ace" style="left:50%;top:50%">${suitSVG(c.s)}</span></div>`;
+      const pips=PIPS[c.ri+1].map(([x,y,f])=>`<span class="pip${f?' fl':''}" style="left:${x}%;top:${y}%">${suitSVG(c.s)}</span>`).join('');
+      return corner+`<div class="cpips">${pips}</div>`;
+    }
     function buildDeck(){
       const d=[];
       SUITS.forEach(([s,col],si)=>RANKS.forEach((r,ri)=>d.push({s,col,r,ri,si,up:false,id:'c'+si+'-'+ri})));
@@ -2802,7 +2998,7 @@ AppRegistry.solitaire={
       let e=cardEls.get(c.id);
       if(!e){e=el('div','card');cardEls.set(c.id,e);table.appendChild(e);attachDrag(e,c)}
       e.className='card '+(c.up?(c.col):'back');
-      e.innerHTML=c.up?`<div class="cr">${c.r}${c.s}</div><div class="cc">${c.s}</div>`:'';
+      e.innerHTML=cardFace(c);
       e.style.zIndex=c.up?++zTop:0;
       return e;
     }
@@ -2843,9 +3039,11 @@ AppRegistry.solitaire={
       render();
     }
     function render(){
-      cardEls.forEach((e,c)=>{
+      [...stock,...waste,...tableau.flat(),...founds.flat()].forEach(c=>{
+        const e=cardEls.get(c.id);
+        if(!e)return;
         e.className='card '+(c.up?c.col:'back');
-        e.innerHTML=c.up?`<div class="cr">${c.r}${c.s}</div><div class="cc">${c.s}</div>`:'';
+        e.innerHTML=cardFace(c);
       });
       layout();
     }
@@ -3174,7 +3372,8 @@ AppRegistry.aiassist={
         <button>Что ты умеешь?</button><button>Открой калькулятор</button>
         <button>Смени тему</button><button>Создай папку Проекты</button>
       </div>
-      <div class="asst-input"><input placeholder="Спросите что-нибудь…"><button class="btn primary">➤</button></div>
+      <div class="asst-input"><button class="btn" id="asst-cfg" title="Настройки ИИ и API-ключ"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.gear}</svg></button><input placeholder="Спросите что-нибудь…"><button class="btn primary">➤</button></div>
+      <div id="asst-panel" class="asst-cfg hidden"></div>
     </div>`;
     const D=w.data;
     D.log=D.log||[{who:'ai',text:'Привет, '+state.user.name+'! Я ИИ-ассистент Web OS. Могу открывать приложения, менять тему, создавать файлы и многое другое. Спросите «что ты умеешь».'}];
@@ -3185,16 +3384,82 @@ AppRegistry.aiassist={
       log.scrollTop=log.scrollHeight;
     }
     D.push=push;
+    const AI_PRESETS={
+      openai:{base:'https://api.openai.com/v1',model:'gpt-4o-mini'},
+      mistral:{base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
+      gemini:{base:'https://generativelanguage.googleapis.com/v1beta/openai',model:'gemini-2.0-flash'},
+      anthropic:{base:'https://api.anthropic.com/v1',model:'claude-3-5-haiku-latest'},
+      custom:{base:'',model:''},
+    };
+    state.ai=Object.assign({provider:'openai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:''},state.ai||{});
+    async function aiCall(v){
+      const ai=state.ai;
+      const sys='Ты — дружелюбный ИИ-ассистент внутри браузерной ОС Web OS 11. Отвечай кратко на русском. Если пользователь просит открыть приложение, добавь в конце ответа отдельной строкой [run:id], где id — один из: '+Object.keys(AppRegistry).filter(k=>!AppRegistry[k].hidden).join(', ')+'.';
+      const msgs=D.log.slice(-10).map(m=>({role:m.who==='me'?'user':'assistant',content:m.text}));
+      msgs.push({role:'user',content:v});
+      let res,text;
+      if(ai.provider==='anthropic'){
+        res=await fetch(ai.base+'/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':ai.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:ai.model,max_tokens:600,system:sys,messages:msgs})});
+        if(!res.ok)throw new Error('HTTP '+res.status);
+        const j=await res.json();
+        text=(j.content&&j.content[0]&&j.content[0].text)||'';
+      }else{
+        res=await fetch(ai.base+'/chat/completions',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+ai.key},body:JSON.stringify({model:ai.model,messages:[{role:'system',content:sys},...msgs]})});
+        if(!res.ok)throw new Error('HTTP '+res.status);
+        const j=await res.json();
+        text=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
+      }
+      return text.trim();
+    }
     function ask(){
       const v=input.value.trim();if(!v)return;
       input.value='';push('me',v);
+      if(state.ai&&state.ai.key){
+        push('ai','…думаю');
+        const chip=log.lastChild;
+        aiCall(v).then(text=>{
+          let reply=text||'(пустой ответ)';
+          const runM=reply.match(/\[run:([\w-]+)\]/);
+          if(runM){
+            reply=reply.replace(/\s*\[run:[\w-]+\]/,'');
+            if(AppRegistry[runM[1]]&&!AppRegistry[runM[1]].hidden)try{WM.open(runM[1])}catch(e){}
+          }
+          chip.textContent=reply;
+          D.log[D.log.length-1]={who:'ai',text:reply};
+          log.scrollTop=log.scrollHeight;
+        }).catch(err=>{
+          const r=assistantReply(v);
+          const msg='⚠️ Ошибка API: '+err.message+'\n\n'+r.reply;
+          chip.textContent=msg;
+          D.log[D.log.length-1]={who:'ai',text:msg};
+          if(r.action)try{r.action()}catch(e){}
+        });
+        return;
+      }
       setTimeout(()=>{
         const r=assistantReply(v);
         push('ai',r.reply);
         if(r.action)try{r.action()}catch(e){console.warn('assistant action failed',e)}
       },420);
     }
-    $('.asst-input button',w.body).onclick=ask;
+    function renderCfg(){
+      const pn=$('#asst-panel',w.body);if(!pn)return;
+      pn.classList.toggle('hidden',!D.cfgOpen);
+      if(!D.cfgOpen)return;
+      const ai=state.ai;
+      pn.innerHTML=`<div>Провайдер и API-ключ (ключ хранится только локально в вашем браузере):</div>
+        <div class="row"><select class="field" id="asst-prov">${Object.keys(AI_PRESETS).map(k=>`<option value="${k}"${k===ai.provider?' selected':''}>${k==='custom'?'Свой (любой API)':k}</option>`).join('')}</select></div>
+        <div class="row"><input class="field" id="asst-base" placeholder="Base URL" value="${esc(ai.base)}"><input class="field" id="asst-model" placeholder="Модель" value="${esc(ai.model)}"></div>
+        <div class="row"><input class="field" id="asst-key" type="password" placeholder="API-ключ" value="${esc(ai.key)}"><button class="btn primary" id="asst-save">Сохранить</button><button class="btn" id="asst-test">Проверить</button></div>
+        <div style="opacity:.7">Подходит любой OpenAI-совместимый API (OpenAI, Mistral, Google Gemini, OpenRouter, локальные сервера). Без ключа работает встроенный офлайн-движок.</div>`;
+      $('#asst-prov',pn).addEventListener('change',e=>{const pr=AI_PRESETS[e.target.value];state.ai.provider=e.target.value;if(pr.base){$('#asst-base',pn).value=pr.base;$('#asst-model',pn).value=pr.model}});
+      const grab=()=>{state.ai={provider:$('#asst-prov',pn).value,base:$('#asst-base',pn).value.trim().replace(/\/$/,''),model:$('#asst-model',pn).value.trim(),key:$('#asst-key',pn).value.trim()};save();return state.ai};
+      $('#asst-save',pn).addEventListener('click',()=>{const a=grab();toast('Настройки ИИ сохранены',a.key?'Ключ подключён • '+a.model:'Ключ пуст — офлайн-движок','🤖');renderCfg()});
+      $('#asst-test',pn).addEventListener('click',()=>{grab();push('me','(проверка связи)');aiCall('Ответь одной фразой: связь с API есть?').then(t=>push('ai','✅ '+t)).catch(e=>push('ai','❌ '+e.message))});
+    }
+    $('#asst-cfg',w.body).addEventListener('click',()=>{D.cfgOpen=!D.cfgOpen;renderCfg()});
+    const askBtn=$$('.asst-input button',w.body).pop();
+    askBtn.onclick=ask;
     input.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
     $$('.asst-sugg button',w.body).forEach(b=>b.onclick=()=>{input.value=b.textContent;ask()});
     D.log.forEach(m=>log.appendChild(el('div','asst-chip asst-'+m.who,esc(m.text))));
@@ -3204,8 +3469,64 @@ AppRegistry.aiassist={
   onReopen(w){w.rerender&&w.rerender()},
 };
 
+/* ---------- Сеть (онлайн между окнами) ---------- */
+const NET_ID='n'+Math.random().toString(36).slice(2,9);
+const Net={
+  ch:(typeof BroadcastChannel!=='undefined')?new BroadcastChannel('webos11-net'):null,
+  peers:{},handlers:[],
+  init(){
+    if(!this.ch)return;
+    this.ch.onmessage=e=>{try{this.recv(e.data)}catch(err){}};
+    this.post({t:'ping',name:state.user.name});
+    setInterval(()=>{
+      this.post({t:'ping',name:state.user.name});
+      const now=Date.now();let ch=false;
+      for(const id in this.peers)if(now-this.peers[id].seen>7000){delete this.peers[id];ch=true}
+      if(ch)this.fire('peers');
+    },2000);
+  },
+  post(m){if(this.ch)try{this.ch.postMessage(m)}catch(e){}},
+  fire(k,d){this.handlers.forEach(h=>{try{h(k,d)}catch(e){}})},
+  on(h){this.handlers.push(h)},
+  postMsg(room,text){this.post({t:'msg',id:NET_ID,room,text,name:state.user.name,ts:Date.now()})},
+  recv(m){
+    if(!m||m.id===NET_ID)return;
+    if(m.t==='ping'||m.t==='ping-back'){
+      const isNew=!this.peers[m.id];
+      this.peers[m.id]={name:m.name||'Гость',seen:Date.now()};
+      if(isNew)this.fire('peers');
+      if(m.t==='ping')this.post({t:'ping-back',id:NET_ID,name:state.user.name});
+    }else if(m.t==='msg')this.fire('msg',m);
+  },
+};
+function onlineHTML(){
+  const n=Object.keys(Net.peers).length;
+  return n?`<span class="dot"></span>В сети: ${n}`:'<span class="dot off"></span>Нет других окон';
+}
+function inviteDialog(link){
+  dialog({title:'Приглашение в чат',body:`<div style="font-size:13px;line-height:1.5">Отправьте эту ссылку другому человеку — если он откроет её в другом окне этого же браузера, он попадёт в этот чат:<br><br><input readonly class="txt" style="width:100%" value="${esc(link)}" onfocus="this.select()"></div>`,buttons:[{label:'Готово',primary:true}]});
+}
+Net.on((k,m)=>{
+  if(k==='peers'){
+    const o=$('#msg-online');if(o)o.innerHTML=onlineHTML();
+  }else if(k==='msg'&&m){
+    state.messenger=state.messenger||{};
+    const room=m.room||'local';
+    state.messenger[room]=state.messenger[room]||[];
+    state.messenger[room].push({who:'them',text:(m.name?m.name+': ':'')+m.text,t:m.ts||Date.now()});
+    save();
+    const mw=Object.values(WM.wins).find(x=>x.appId==='messenger');
+    if(mw){
+      if(mw.data.active===room){mw.data.renderLog&&mw.data.renderLog();mw.data.renderChats&&mw.data.renderChats()}
+      else mw.data.renderChats&&mw.data.renderChats();
+      if(mw.minimized)toast(m.name||'Онлайн',m.text,ICONS.messenger);
+    }else toast(m.name||'Онлайн',m.text,ICONS.messenger);
+  }
+});
+
 /* ---------- Мессенджер ---------- */
 const MSG_CONTACTS=[
+  ['local',ICONS.globe,'Локальный чат'],
   ['ai','🤖','ИИ-Ассистент'],
   ['mom','👩','Мама'],
   ['friend','🧑','Друг'],
@@ -3220,28 +3541,43 @@ const MSG_BOT={
 };
 AppRegistry.messenger={
   name:'Мессенджер',icon:'💬',w:760,h:540,single:true,
-  render(w){
+  render(w,opts){
     state.messenger=state.messenger||{};
     w.body.innerHTML=`<div class="msg-wrap"><div class="msg-chats"></div>
       <div class="msg-main"><div class="msg-head"></div><div class="msg-log"></div><div class="msg-typing"></div>
       <div class="msg-input"><input placeholder="Сообщение…"><button class="btn primary">Отправить</button></div></div></div>`;
     const D=w.data;
-    D.active=D.active||'ai';
+    D.active=(opts&&opts.active)||D.active||'local';
     const chatsEl=$('.msg-chats',w.body),logEl=$('.msg-log',w.body),headEl=$('.msg-head',w.body),typEl=$('.msg-typing',w.body),inp=$('.msg-input input',w.body),sendBtn=$('.msg-input button',w.body);
     function hist(id){state.messenger[id]=state.messenger[id]||[];return state.messenger[id]}
     function lastPreview(id){const h=hist(id);return h.length?h[h.length-1].text:'Нет сообщений'}
+    function contacts(){
+      const list=MSG_CONTACTS.slice();
+      Object.keys(state.messenger).forEach(k=>{
+        if(k.indexOf('room-')===0&&!list.some(c=>c[0]===k))list.push([k,ICONS.globe,'Комната '+k.slice(5)]);
+      });
+      if(D.active&&D.active.indexOf('room-')===0&&!list.some(c=>c[0]===D.active))list.push([D.active,ICONS.globe,'Комната '+D.active.slice(5)]);
+      return list;
+    }
     function renderChats(){
       chatsEl.innerHTML='';
-      MSG_CONTACTS.forEach(([id,av,nm])=>{
+      contacts().forEach(([id,av,nm])=>{
         const c=el('div','msg-chat'+(id===D.active?' active':''),`<span class="av">${av}</span><div><b>${esc(nm)}</b><small>${esc(lastPreview(id)).slice(0,40)}</small></div>`);
         c.onclick=()=>{D.active=id;renderChats();renderLog()};
         chatsEl.appendChild(c);
       });
     }
     function renderLog(){
-      const [id,av,nm]=MSG_CONTACTS.find(c=>c[0]===D.active);
+      const found=contacts().find(c=>c[0]===D.active)||['ai','🤖','ИИ-Ассистент'];
+      const [id,av,nm]=found;
       WM.setTitle(w,'Мессенджер — '+nm);
-      headEl.innerHTML=`<span style="font-size:20px">${av}</span> ${esc(nm)}`;
+      headEl.innerHTML=`<span style="font-size:20px">${av}</span> ${esc(nm)}<span class="msg-head-right"><span class="msg-online" id="msg-online">${onlineHTML()}</span><button class="btn" id="msg-invite">🔗 Пригласить</button></span>`;
+      $('#msg-invite',w.body).onclick=()=>{
+        const code=D.active.indexOf('room-')===0?D.active.slice(5):'local';
+        const link=location.href.split('#')[0]+'#chat='+code;
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(()=>toast('Ссылка скопирована',link,ICONS.messenger),()=>inviteDialog(link));
+        else inviteDialog(link);
+      };
       logEl.innerHTML='';
       hist(id).forEach(m=>{
         logEl.appendChild(el('div','msg-b '+(m.who==='me'?'msg-me':'msg-them'),
@@ -3250,6 +3586,7 @@ AppRegistry.messenger={
       logEl.scrollTop=logEl.scrollHeight;
     }
     function botReply(id,text){
+      if(id==='local'||id.indexOf('room-')===0)return;
       let reply;
       if(id==='ai'){const r=assistantReply(text);reply=r.reply;if(r.action)try{r.action()}catch(e){}}
       else{const pool=MSG_BOT[id]||['👍'];reply=pool[Math.floor(Math.random()*pool.length)]}
@@ -3260,13 +3597,14 @@ AppRegistry.messenger={
         if(w.minimized)toast(nmOf(id),reply,avOf(id));
       },900+Math.random()*1200);
     }
-    function nmOf(id){const c=MSG_CONTACTS.find(x=>x[0]===id);return c?c[2]:'Сообщение'}
-    function avOf(id){const c=MSG_CONTACTS.find(x=>x[0]===id);return c?c[1]:'💬'}
+    function nmOf(id){const c=contacts().find(x=>x[0]===id);return c?c[2]:'Сообщение'}
+    function avOf(id){const c=contacts().find(x=>x[0]===id);return c?c[1]:'💬'}
     function send(){
       const v=inp.value.trim();if(!v)return;
       const id=D.active;
       hist(id).push({who:'me',text:v,t:Date.now()});save();
       inp.value='';renderLog();renderChats();
+      if(id==='local'||id.indexOf('room-')===0){Net.postMsg(id,v);return}
       typEl.textContent=id==='ai'?'Печатает…':nmOf(id)+' печатает…';
       botReply(id,v);
     }
@@ -3275,6 +3613,13 @@ AppRegistry.messenger={
     D.renderChats=renderChats;D.renderLog=renderLog;
     renderChats();renderLog();
     setTimeout(()=>inp.focus(),100);
+  },
+  onReopen(w,opts){
+    if(opts&&opts.active){
+      w.data.active=opts.active;
+      w.data.renderChats&&w.data.renderChats();
+      w.data.renderLog&&w.data.renderLog();
+    }
   },
 };
 
@@ -3461,6 +3806,124 @@ AppRegistry.pong={
     draw();
   },
 };
+
+/* ---------- 3D Паркур ---------- */
+AppRegistry.parkour={
+  name:'3D Паркур',icon:'parkour',w:640,h:520,
+  render(w){
+    w.body.innerHTML=`<div class="pk-wrap">
+      <div class="pk-hud"><span>Дистанция: <b id="pk-dist">0</b> м</span><span>Рекорд: <b id="pk-best">${state.records.parkour||0}</b> м</span><button class="btn" id="pk-pause">Пауза</button></div>
+      <div class="pk-stage"><canvas class="pk-cv" width="600" height="380"></canvas></div>
+      <div id="pk-status" style="font-size:13px;color:var(--text-sec)">← → или A/D — смена полосы, ↑ или Пробел — прыжок</div></div>`;
+    const cv=$('.pk-cv',w.body),ctx=cv.getContext('2d'),D=w.data;
+    const W=600,H=380,CX=300,F=340,HOR=H*0.42;
+    D.px=0;D.py=0;D.vy=0;D.lane=0;D.z=0;D.speed=9;D.dist=0;D.obs=[];D.dead=false;D.paused=false;D.raf=null;
+    function proj(wx,wy,z){
+      const zz=z+5;if(zz<0.3)return null;
+      const k=F/zz;
+      return [CX+wx*k,HOR+(2.6-wy)*k];
+    }
+    function quad(pts,fill,stroke){
+      ctx.beginPath();
+      pts.forEach((p,i)=>{if(p)i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});
+      ctx.closePath();
+      if(fill){ctx.fillStyle=fill;ctx.fill()}
+      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}
+    }
+    function spawn(){
+      while(D.z<75){
+        const z=Math.max(18,D.z+4+Math.random()*3);
+        const lane=Math.floor(Math.random()*3)-1;
+        if(Math.random()<0.35){D.obs.push({z,lane,type:'gap',len:2+Math.random()*1.5});D.z=z+4}
+        else{D.obs.push({z,lane,type:'block'});D.z=z+3}
+      }
+    }
+    function die(){
+      D.dead=true;
+      if(D.dist>state.records.parkour){state.records.parkour=D.dist|0;save();$('#pk-best',w.body).textContent=state.records.parkour}
+      const over=el('div','pk-over',`<div class="pk-over-in"><b>Вы упали!</b><div>Дистанция: ${D.dist|0} м</div><button class="btn primary">Ещё раз</button></div>`);
+      $('.pk-stage',w.body).appendChild(over);
+      $('button',over).onclick=()=>{over.remove();reset()};
+    }
+    function reset(){
+      D.px=0;D.py=0;D.vy=0;D.lane=0;D.z=0;D.speed=9;D.dist=0;D.obs=[];D.dead=false;
+      $('#pk-dist',w.body).textContent='0';
+    }
+    function collide(o){
+      if(o.type==='block')return D.lane===o.lane&&o.z>-0.7&&o.z<0.5&&D.py<0.95;
+      return D.lane===o.lane&&o.z<0.4&&o.z+o.len>-0.2&&D.py<=0.02;
+    }
+    function step(dt){
+      if(D.paused||D.dead)return;
+      D.speed=Math.min(26,9+D.dist*0.012);
+      D.z-=D.speed*dt;D.dist+=D.speed*dt;
+      D.px+=(D.lane*1.7-D.px)*Math.min(1,dt*12);
+      D.vy-=16*dt;D.py+=D.vy*dt;
+      if(D.py<=0){D.py=0;D.vy=0}
+      D.obs.forEach(o=>o.z-=D.speed*dt);
+      D.obs=D.obs.filter(o=>o.z+((o.len||0))>-2);
+      spawn();
+      for(const o of D.obs)if(collide(o)){die();break}
+      $('#pk-dist',w.body).textContent=D.dist|0;
+    }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle='#1e3a5f';ctx.fillRect(0,0,W,HOR+30);
+      ctx.fillStyle='#2e5b8f';ctx.fillRect(0,0,W,HOR+2);
+      const ground=[];
+      const gTop=proj(-4.2,0,2),gBot=proj(-4.2,0,-4);
+      quad([proj(-4.2,0,26),proj(4.2,0,26),proj(4.2,0,-4),proj(-4.2,0,-4)],'#0e2a44');
+      ctx.save();ctx.beginPath();ctx.rect(0,HOR,W,H-HOR);ctx.clip();
+      for(let i=0;i<9;i++){
+        const z0=i*4-(D.dist%4),z1=z0+2;
+        quad([proj(-0.85,0,z0),proj(0.85,0,z0),proj(0.85,0,z1),proj(-0.85,0,z1)],'rgba(255,255,255,0.05)');
+      }
+      [-0.85,0.85].forEach(wx=>quad([proj(wx,0.005,-0.5),proj(wx,0.005,26),proj(wx+0.06,0.005,26),proj(wx+0.06,0.005,-0.5)],'rgba(140,170,200,0.5)'));
+      D.obs.slice().sort((a,b)=>b.z-a.z).forEach(o=>{
+        if(o.type==='block'){
+          const x0=o.lane*1.7-0.7,x1=o.lane*1.7+0.7,h=1.1;
+          const qF=[proj(x0,0,o.z),proj(x1,0,o.z),proj(x1,h,o.z),proj(x0,h,o.z)];
+          const qT=[proj(x0,h,o.z+1.1),proj(x1,h,o.z+1.1),proj(x1,h,o.z),proj(x0,h,o.z)];
+          quad(qT,'#ff9a5c');
+          quad(qF,'#e8590c','#b04008');
+        }else{
+          quad([proj(o.lane*1.7-0.8,0,o.z),proj(o.lane*1.7+0.8,0,o.z),proj(o.lane*1.7+0.8,0,o.z+o.len),proj(o.lane*1.7-0.8,0,o.z+o.len)],'#050d16','#c0392b');
+        }
+      });
+      const p=[D.px,D.py+0.5,0],pF=[D.px,D.py+0.5,0.55];
+      ctx.fillStyle='rgba(0,0,0,0.3)';
+      ctx.beginPath();
+      const sh=proj(D.px,0,0);
+      if(sh)ctx.ellipse(sh[0],sh[1],26/(1+D.py*2),8,0,0,Math.PI*2);
+      ctx.fill();
+      const a=proj(D.px-0.28,D.py,0),b=proj(D.px+0.28,D.py,0),c=proj(D.px+0.28,D.py+0.9,0),d=proj(D.px-0.28,D.py+0.9,0);
+      quad([a,b,c,d],'#4cc2ff','#1b7fc4');
+      const hd=proj(D.px,D.py+1.15,0.1);
+      if(hd){ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(hd[0],hd[1],7,0,Math.PI*2);ctx.fill()}
+      ctx.restore();
+    }
+    let last=performance.now();
+    function loop(now){
+      const dt=Math.min(0.05,(now-last)/1000);last=now;
+      step(dt);draw();
+      D.raf=requestAnimationFrame(loop);
+    }
+    function jump(){if(!D.dead&&!D.paused&&D.py<=0.01)D.vy=6.6}
+    function kh(e){
+      if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'||e.key==='ф'||e.key==='Ф')D.lane=Math.max(-1,D.lane-1);
+      else if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'||e.key==='в'||e.key==='В')D.lane=Math.min(1,D.lane+1);
+      else if(e.key==='ArrowUp'||e.key===' '){e.preventDefault();jump()}
+      else if(e.key==='Escape')return;
+    }
+    addEventListener('keydown',kh);
+    w.body.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')jump()});
+    $('#pk-pause',w.body).onclick=()=>{D.paused=!D.paused;$('#pk-pause',w.body).textContent=D.paused?'Продолжить':'Пауза'};
+    w.onClose=()=>{cancelAnimationFrame(D.raf);removeEventListener('keydown',kh)};
+    D.raf=requestAnimationFrame(loop);
+  },
+};
+
+Net.init();
 
 /* ============================== INIT ============================== */
 bootSequence();
