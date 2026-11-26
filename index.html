@@ -3614,7 +3614,12 @@ function inviteDialog(link){
 }
 function micConstraints(){return state.micId?{audio:{deviceId:{exact:state.micId}}}:{audio:true}}
 function micDeniedDialog(){
-  dialog({title:'Нет доступа к микрофону',body:`<div style="font-size:13px;line-height:1.6">Браузер не даёт доступ к микрофону. Чтобы говорить в звонках и записывать голосовые:<br><br>1&#65039;&#8419; Нажмите на <b>замочек</b> слева в адресной строке<br>2&#65039;&#8419; Найдите <b>Микрофон</b> и выберите <b>Разрешить</b><br>3&#65039;&#8419; Обновите страницу</div>`,buttons:[{label:'Понятно',primary:true}]});
+  const br=/Edg\//.test(navigator.userAgent)?'edge':'chrome';
+  const insecure=!window.isSecureContext&&location.protocol!=='file:';
+  const txt=insecure
+    ?`Страница открыта по адресу <b>${esc(location.protocol)}</b>, поэтому браузер полностью запрещает микрофон.<br><br>Откройте эту ОС по ссылке <b>https://…</b> (например, страницу GitHub Pages) — тогда появится и значок замка, и запрос разрешения.`
+    :`Запрос разрешения не появился или доступ был отклонён. Разрешите микрофон вручную:<br><br>1&#65039;&#8419; Введите в адресной строке: <b>${br}://settings/content/microphone</b><br>2&#65039;&#8419; Включите переключатель «Сайты могут спрашивать разрешение»<br>3&#65039;&#8419; Если адрес этой страницы есть в списке «Заблокировано» — удалите его<br>4&#65039;&#8419; Обновите страницу и снова нажмите на микрофон`;
+  dialog({title:'Нет доступа к микрофону',body:`<div style="font-size:13px;line-height:1.6">${txt}</div>`,buttons:[{label:'Понятно',primary:true}]});
 }
 function micPick(x,y){
   if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices){toast('Список недоступен','Браузер не даёт список микрофонов',ICONS.mic);return}
@@ -3624,6 +3629,7 @@ function micPick(x,y){
     const items=mics.map((d,i)=>({label:(d.deviceId===state.micId?'\u2713 ':'')+(d.label||'Микрофон '+(i+1)),icon:ICONS.mic,action:()=>{state.micId=d.deviceId||null;save();toast('Микрофон выбран',d.label||'По умолчанию',ICONS.mic)}}));
     items.push({label:(!state.micId?'\u2713 ':'')+'Микрофон по умолчанию',icon:ICONS.mic,action:()=>{state.micId=null;save();toast('Микрофон','Будет использован по умолчанию',ICONS.mic)}});
     if(mics.every(d=>!d.label))items.unshift({label:'Разрешите доступ к микрофону, чтобы увидеть названия устройств',icon:ICONS.bell,action:()=>{}});
+    items.push({label:'Как разрешить микрофон?',icon:ICONS.bell,action:()=>micDeniedDialog()});
     ctxMenu(x,y,items);
   }).catch(()=>micDeniedDialog());
 }
@@ -3633,7 +3639,7 @@ const Call={
   el(){const mw=Object.values(WM.wins).find(x=>x.appId==='messenger');return mw?$('#call-bar',mw.body):null},
   async start(room){
     if(this.st)return;
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.AudioContext){toast('Звонки недоступны','Браузер не поддерживает микрофон или аудио',ICONS.phone);return}
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.AudioContext){micDeniedDialog();return}
     let stream;
     try{stream=await navigator.mediaDevices.getUserMedia(micConstraints())}
     catch(e){if(e&&e.name==='NotAllowedError')micDeniedDialog();else toast('Микрофон недоступен','Не удалось включить микрофон',ICONS.phone);return}
@@ -3898,7 +3904,7 @@ AppRegistry.messenger={
     function fmtRec(sec){return Math.floor(sec/60)+':'+String(Math.floor(sec)%60).padStart(2,'0')}
     async function micClick(){
       if(recS){try{recS.rec.stop()}catch(e){}return}
-      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){toast('Запись недоступна','Браузер не поддерживает запись звука',ICONS.mic);return}
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){micDeniedDialog();return}
       let stream;
       try{stream=await navigator.mediaDevices.getUserMedia(micConstraints())}
       catch(e){if(e&&e.name==='NotAllowedError')micDeniedDialog();else toast('Микрофон недоступен','Не удалось включить микрофон',ICONS.mic);return}
