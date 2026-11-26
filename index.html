@@ -3385,27 +3385,43 @@ AppRegistry.aiassist={
     }
     D.push=push;
     const AI_PRESETS={
+      free:{base:'https://text.pollinations.ai/v1',model:'openai-fast'},
       openai:{base:'https://api.openai.com/v1',model:'gpt-4o-mini'},
       mistral:{base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
       gemini:{base:'https://generativelanguage.googleapis.com/v1beta/openai',model:'gemini-2.0-flash'},
       anthropic:{base:'https://api.anthropic.com/v1',model:'claude-3-5-haiku-latest'},
       custom:{base:'',model:''},
     };
-    state.ai=Object.assign({provider:'openai',base:'https://api.openai.com/v1',model:'gpt-4o-mini',key:''},state.ai||{});
-    async function aiCall(v){
-      const ai=state.ai;
+    const FREE_PRESET={provider:'free',base:'https://text.pollinations.ai/v1',model:'openai-fast',key:''};
+    state.ai=Object.assign({provider:'free',base:'https://text.pollinations.ai/v1',model:'openai-fast',key:''},state.ai||{});
+    function aiHttpErr(res){
+      const map={
+        401:'ключ неверный или не имеет доступа к этой модели',
+        402:'у провайдера нет активного бесплатного тарифа/средств (для Mistral включите бесплатный план в console.mistral.ai) или исчерпан бесплатный лимит сервера — подождите около минуты',
+        403:'доступ запрещён: ключ не активен или модель недоступна для этого ключа',
+        404:'модель или адрес API не найдены — проверьте имя модели и Base URL',
+        429:'слишком много запросов — подождите немного и попробуйте снова',
+        500:'ошибка на сервере провайдера — попробуйте позже',
+        503:'сервис провайдера временно недоступен',
+      };
+      return 'HTTP '+res.status+(map[res.status]?' — '+map[res.status]:'');
+    }
+    async function aiCall(v,cfg){
+      const ai=cfg||state.ai;
       const sys='Ты — дружелюбный ИИ-ассистент внутри браузерной ОС Web OS 11. Отвечай кратко на русском. Если пользователь просит открыть приложение, добавь в конце ответа отдельной строкой [run:id], где id — один из: '+Object.keys(AppRegistry).filter(k=>!AppRegistry[k].hidden).join(', ')+'.';
       const msgs=D.log.slice(-10).map(m=>({role:m.who==='me'?'user':'assistant',content:m.text}));
       msgs.push({role:'user',content:v});
       let res,text;
       if(ai.provider==='anthropic'){
         res=await fetch(ai.base+'/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':ai.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:ai.model,max_tokens:600,system:sys,messages:msgs})});
-        if(!res.ok)throw new Error('HTTP '+res.status);
+        if(!res.ok)throw new Error(await aiHttpErr(res));
         const j=await res.json();
         text=(j.content&&j.content[0]&&j.content[0].text)||'';
       }else{
-        res=await fetch(ai.base+'/chat/completions',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+ai.key},body:JSON.stringify({model:ai.model,messages:[{role:'system',content:sys},...msgs]})});
-        if(!res.ok)throw new Error('HTTP '+res.status);
+        const headers={'content-type':'application/json'};
+        if(ai.key)headers.authorization='Bearer '+ai.key;
+        res=await fetch(ai.base+'/chat/completions',{method:'POST',headers,body:JSON.stringify({model:ai.model,messages:[{role:'system',content:sys},...msgs]})});
+        if(!res.ok)throw new Error(await aiHttpErr(res));
         const j=await res.json();
         text=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
       }
@@ -3414,10 +3430,10 @@ AppRegistry.aiassist={
     function ask(){
       const v=input.value.trim();if(!v)return;
       input.value='';push('me',v);
-      if(state.ai&&state.ai.key){
+      if(state.ai&&(state.ai.key||state.ai.provider==='free')){
         push('ai','…думаю');
         const chip=log.lastChild;
-        aiCall(v).then(text=>{
+        const showAi=text=>{
           let reply=text||'(пустой ответ)';
           const runM=reply.match(/\[run:([\w-]+)\]/);
           if(runM){
@@ -3427,12 +3443,16 @@ AppRegistry.aiassist={
           chip.textContent=reply;
           D.log[D.log.length-1]={who:'ai',text:reply};
           log.scrollTop=log.scrollHeight;
-        }).catch(err=>{
-          const r=assistantReply(v);
-          const msg='⚠️ Ошибка API: '+err.message+'\n\n'+r.reply;
-          chip.textContent=msg;
-          D.log[D.log.length-1]={who:'ai',text:msg};
-          if(r.action)try{r.action()}catch(e){}
+        };
+        aiCall(v).then(showAi).catch(err=>{
+          const local=()=>{
+            const r=assistantReply(v);
+            showAi('⚠️ Ошибка API: '+err.message+'\n\n'+r.reply);
+            if(r.action)try{r.action()}catch(e){}
+          };
+          if(state.ai.provider!=='free'){
+            aiCall(v,FREE_PRESET).then(t2=>showAi('⚠️ Ваш API недоступен ('+err.message+'). Отвечаю через бесплатный сервер:\n\n'+t2)).catch(local);
+          }else local();
         });
         return;
       }
@@ -3448,10 +3468,10 @@ AppRegistry.aiassist={
       if(!D.cfgOpen)return;
       const ai=state.ai;
       pn.innerHTML=`<div>Провайдер и API-ключ (ключ хранится только локально в вашем браузере):</div>
-        <div class="row"><select class="field" id="asst-prov">${Object.keys(AI_PRESETS).map(k=>`<option value="${k}"${k===ai.provider?' selected':''}>${k==='custom'?'Свой (любой API)':k}</option>`).join('')}</select></div>
+        <div class="row"><select class="field" id="asst-prov">${Object.keys(AI_PRESETS).map(k=>`<option value="${k}"${k===ai.provider?' selected':''}>${k==='free'?'Бесплатный сервер (без ключа)':k==='custom'?'Свой (любой API)':k}</option>`).join('')}</select></div>
         <div class="row"><input class="field" id="asst-base" placeholder="Base URL" value="${esc(ai.base)}"><input class="field" id="asst-model" placeholder="Модель" value="${esc(ai.model)}"></div>
         <div class="row"><input class="field" id="asst-key" type="password" placeholder="API-ключ" value="${esc(ai.key)}"><button class="btn primary" id="asst-save">Сохранить</button><button class="btn" id="asst-test">Проверить</button></div>
-        <div style="opacity:.7">Подходит любой OpenAI-совместимый API (OpenAI, Mistral, Google Gemini, OpenRouter, локальные сервера). Без ключа работает встроенный офлайн-движок.</div>`;
+        <div style="opacity:.7">По умолчанию работает бесплатный сервер Pollinations (без ключа и регистрации). Свой ключ: подходит любой OpenAI-совместимый API (OpenAI, Mistral, Google Gemini, OpenRouter, локальные сервера). Ключ хранится только в вашем браузере. Если свой API выдаёт ошибку — ассистент автоматически ответит через бесплатный сервер.</div>`;
       $('#asst-prov',pn).addEventListener('change',e=>{const pr=AI_PRESETS[e.target.value];state.ai.provider=e.target.value;if(pr.base){$('#asst-base',pn).value=pr.base;$('#asst-model',pn).value=pr.model}});
       const grab=()=>{state.ai={provider:$('#asst-prov',pn).value,base:$('#asst-base',pn).value.trim().replace(/\/$/,''),model:$('#asst-model',pn).value.trim(),key:$('#asst-key',pn).value.trim()};save();return state.ai};
       $('#asst-save',pn).addEventListener('click',()=>{const a=grab();toast('Настройки ИИ сохранены',a.key?'Ключ подключён • '+a.model:'Ключ пуст — офлайн-движок','🤖');renderCfg()});
