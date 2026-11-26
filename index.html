@@ -513,7 +513,8 @@ svg.ic-svg{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:
 .sm-app .ic svg{width:22px;height:22px}
 .reco-item .ic svg{width:20px;height:20px}
 .desk-icon .ic svg{width:44px;height:44px}
-.ex-item .ic svg{width:20px;height:20px}
+.ex-item .ic svg{width:34px;height:34px}
+.ex-files.list .ex-item .ic svg{width:20px;height:20px}
 .ex-side .side-ic svg{width:16px;height:16px}
 .ex-side .side-ic{display:inline-flex;width:18px;justify-content:center;color:var(--accent)}
 .store-app .ic svg{width:34px;height:34px}
@@ -843,14 +844,20 @@ const FS={
   isBinPath:path=>FS.norm(path).length===1&&FS.norm(path)[0]==='Корзина',
 };
 function iconFor(node){
-  if(!node)return ICONS.txt;
-  if(node.type==='folder')return node.name==='Корзина'?ICONS.bin:ICONS.folder;
-  if(node.ext==='img')return ICONS.img;if(node.ext==='aud')return ICONS.aud;if(node.ext==='vid')return ICONS.vid;
-  const c=node.content||'';
-  if(c.startsWith('data:image'))return ICONS.img;
-  if(c.startsWith('data:audio'))return ICONS.aud;
-  if(c.startsWith('data:video'))return ICONS.vid;
-  return ICONS.txt;
+  let inner=ICONS.txt;
+  if(node){
+    if(node.type==='folder')inner=node.name==='Корзина'?ICONS.bin:ICONS.folder;
+    else if(node.ext==='img')inner=ICONS.img;
+    else if(node.ext==='aud')inner=ICONS.aud;
+    else if(node.ext==='vid')inner=ICONS.vid;
+    else{
+      const c=node.content||'';
+      if(c.startsWith('data:image'))inner=ICONS.img;
+      else if(c.startsWith('data:audio'))inner=ICONS.aud;
+      else if(c.startsWith('data:video'))inner=ICONS.vid;
+    }
+  }
+  return '<svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true">'+inner+'</svg>';
 }
 function pushRecent(path,name,icon){state.recent=state.recent.filter(r=>r.path.join('/')!==path.join('/'));state.recent.unshift({path:[...path],name,icon});state.recent=state.recent.slice(0,8);save()}
 
@@ -1661,7 +1668,7 @@ AppRegistry.explorer={
         it.addEventListener('drop',e=>{e.preventDefault();dropData(e,[nm])});
         side.appendChild(it);
       });
-      const pc=el('div','side-item'+(!D.path.length?' active':''),`<span class="side-ic">${ICONS.monitor}</span><span>Этот компьютер (C:)</span>`);
+      const pc=el('div','side-item'+(!D.path.length?' active':''),`<span class="side-ic"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.monitor}</svg></span><span>Этот компьютер (C:)</span>`);
       pc.onclick=()=>nav([]);side.appendChild(pc);
       files.innerHTML='';
       files.classList.toggle('list',D.view==='list');
@@ -3605,6 +3612,21 @@ function onlineHTML(){
 function inviteDialog(link){
   dialog({title:'Приглашение в чат',body:`<div style="font-size:13px;line-height:1.5">Отправьте эту ссылку другому человеку — если он откроет её в другом окне этого же браузера, он попадёт в этот чат:<br><br><input readonly class="txt" style="width:100%" value="${esc(link)}" onfocus="this.select()"></div>`,buttons:[{label:'Готово',primary:true}]});
 }
+function micConstraints(){return state.micId?{audio:{deviceId:{exact:state.micId}}}:{audio:true}}
+function micDeniedDialog(){
+  dialog({title:'Нет доступа к микрофону',body:`<div style="font-size:13px;line-height:1.6">Браузер не даёт доступ к микрофону. Чтобы говорить в звонках и записывать голосовые:<br><br>1&#65039;&#8419; Нажмите на <b>замочек</b> слева в адресной строке<br>2&#65039;&#8419; Найдите <b>Микрофон</b> и выберите <b>Разрешить</b><br>3&#65039;&#8419; Обновите страницу</div>`,buttons:[{label:'Понятно',primary:true}]});
+}
+function micPick(x,y){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices){toast('Список недоступен','Браузер не даёт список микрофонов',ICONS.mic);return}
+  navigator.mediaDevices.enumerateDevices().then(devs=>{
+    const mics=devs.filter(d=>d.kind==='audioinput');
+    if(!mics.length){toast('Микрофоны не найдены','Подключите микрофон или наушники',ICONS.mic);return}
+    const items=mics.map((d,i)=>({label:(d.deviceId===state.micId?'\u2713 ':'')+(d.label||'Микрофон '+(i+1)),icon:ICONS.mic,action:()=>{state.micId=d.deviceId||null;save();toast('Микрофон выбран',d.label||'По умолчанию',ICONS.mic)}}));
+    items.push({label:(!state.micId?'\u2713 ':'')+'Микрофон по умолчанию',icon:ICONS.mic,action:()=>{state.micId=null;save();toast('Микрофон','Будет использован по умолчанию',ICONS.mic)}});
+    if(mics.every(d=>!d.label))items.unshift({label:'Разрешите доступ к микрофону, чтобы увидеть названия устройств',icon:ICONS.bell,action:()=>{}});
+    ctxMenu(x,y,items);
+  }).catch(()=>micDeniedDialog());
+}
 const Call={
   st:null,ctx:null,stream:null,proc:null,an:null,pend:[],seq:0,
   playQ:[],playing:false,peerTimers:{},_selfOn:null,_voiceAudio:null,
@@ -3613,8 +3635,8 @@ const Call={
     if(this.st)return;
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.AudioContext){toast('Звонки недоступны','Браузер не поддерживает микрофон или аудио',ICONS.phone);return}
     let stream;
-    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
-    catch(e){toast('Микрофон недоступен','Разрешите доступ к микрофону в браузере',ICONS.phone);return}
+    try{stream=await navigator.mediaDevices.getUserMedia(micConstraints())}
+    catch(e){if(e&&e.name==='NotAllowedError')micDeniedDialog();else toast('Микрофон недоступен','Не удалось включить микрофон',ICONS.phone);return}
     this.st={room,muted:false,t0:Date.now()};
     this.stream=stream;
     try{
@@ -3878,8 +3900,8 @@ AppRegistry.messenger={
       if(recS){try{recS.rec.stop()}catch(e){}return}
       if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){toast('Запись недоступна','Браузер не поддерживает запись звука',ICONS.mic);return}
       let stream;
-      try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
-      catch(e){toast('Микрофон недоступен','Разрешите доступ к микрофону в браузере',ICONS.mic);return}
+      try{stream=await navigator.mediaDevices.getUserMedia(micConstraints())}
+      catch(e){if(e&&e.name==='NotAllowedError')micDeniedDialog();else toast('Микрофон недоступен','Не удалось включить микрофон',ICONS.mic);return}
       const chunks=[];const opts={audioBitsPerSecond:16000};
       try{if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/webm'))opts.mimeType='audio/webm'}catch(e){}
       let rec;try{rec=new MediaRecorder(stream,opts)}catch(e){try{rec=new MediaRecorder(stream)}catch(e2){toast('Запись недоступна','',ICONS.mic);return}}
@@ -3910,6 +3932,7 @@ AppRegistry.messenger={
       recS.auto=setTimeout(()=>{if(recS)try{recS.rec.stop()}catch(e){}},31000);
     }
     micBtn.onclick=micClick;
+    micBtn.addEventListener('contextmenu',e=>{e.preventDefault();micPick(e.clientX,e.clientY)});
     inp.addEventListener('keydown',e=>{if(e.key==='Enter')send();if(e.key==='Escape'&&recS){recS.cancel=true;try{recS.rec.stop()}catch(e){}}});
     D.renderChats=renderChats;D.renderLog=renderLog;
     w.onClose=()=>{if(Call._voiceAudio){try{Call._voiceAudio.pause()}catch(e){}}Call.stop(true)};
