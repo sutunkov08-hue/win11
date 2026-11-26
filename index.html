@@ -97,11 +97,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .search-wrap::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7}
 .sm-label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin:20px 0 8px}
 .sm-label button{font-size:12px;padding:4px 10px;border-radius:4px;background:var(--hover)}
-#sm-pinned{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;overflow:auto;flex:1;align-content:start}
+#sm-pinned{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;overflow:auto;flex:1;min-height:0;align-content:start}
 .sm-app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border-radius:6px;font-size:11.5px;text-align:center;cursor:pointer;transition:background .12s}
 .sm-app:hover{background:var(--hover)}
 .sm-app .ic{font-size:30px}
-#sm-reco{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding-bottom:6px}
+#sm-reco{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding-bottom:6px;flex-shrink:0}
 .reco-item{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:12.5px}
 .reco-item:hover{background:var(--hover)}
 .reco-item .ic{font-size:22px}
@@ -168,6 +168,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .win-controls button:hover{background:var(--hover)}
 .win-controls .wc-close:hover{background:#c42b1c;color:#fff}
 .win-body{flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.win-body>*,.ex-main>*,.set-wrap>*,.msg-wrap>*,.msg-main>*,.asst-wrap>*,.edge-web-wrap>*{min-height:0;min-width:0}
 .rz{position:absolute;z-index:5}
 .rz-n{top:-3px;left:8px;right:8px;height:6px;cursor:ns-resize}
 .rz-s{bottom:-3px;left:8px;right:8px;height:6px;cursor:ns-resize}
@@ -658,6 +659,16 @@ const ICONS={
   pong:'<rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#0d1b26"/><rect x="4.5" y="8" width="1.8" height="8" rx=".9" fill="#4cc2ff"/><rect x="17.7" y="8" width="1.8" height="8" rx=".9" fill="#ff7b54"/><circle cx="12" cy="12" r="1.7" fill="#fff"/>',
   video:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#2d3a4a"/><path fill="#fff" d="M10 8.5l6 3.5-6 3.5z"/><path d="M6 4.5v15M18 4.5v15" stroke="#5f7186" stroke-width="1.2"/>',
   messenger:'<path fill="#3f8cff" d="M12 2.8C6.7 2.8 2.5 6.6 2.5 11.2c0 2.6 1.3 4.9 3.4 6.4v3.6l3.3-1.8c.9.2 1.8.4 2.8.4 5.3 0 9.5-3.8 9.5-8.6S17.3 2.8 12 2.8z"/><g fill="#fff"><circle cx="7.8" cy="11.2" r="1.2"/><circle cx="12" cy="11.2" r="1.2"/><circle cx="16.2" cy="11.2" r="1.2"/></g>',
+  wcmin:'<path d="M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/>',
+  wcmax:'<rect x="5.5" y="5.5" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.7" fill="none"/>',
+  wcrest:'<rect x="4.5" y="8.5" width="11" height="11" rx="1.8" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M8.5 4.5h7a4 4 0 0 1 4 4v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>',
+  home:'<path d="M4 11.2 12 4l8 7.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M6.5 10v9.5h11V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M19.8 3.6v3.6h-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+  send:'<path fill="currentColor" d="M2 21 23 12 2 3v7l15 2-15 2z"/>',
+  mprev:'<path fill="currentColor" d="M19 5.5v13L9.5 12z"/><rect x="5" y="5.5" width="2.6" height="13" rx=".8" fill="currentColor"/>',
+  mplay:'<path fill="currentColor" d="M8 5.2v13.6L19.4 12z"/>',
+  mpause:'<rect x="6.6" y="5" width="3.8" height="14" rx="1" fill="currentColor"/><rect x="13.6" y="5" width="3.8" height="14" rx="1" fill="currentColor"/>',
+  mnext:'<path fill="currentColor" d="M5 5.5v13L14.5 12z"/><rect x="16.4" y="5.5" width="2.6" height="13" rx=".8" fill="currentColor"/>',
   aiassist:'<rect x="4.5" y="7" width="15" height="12" rx="3.5" fill="#3f8cff"/><circle cx="9.2" cy="12.4" r="1.7" fill="#fff"/><circle cx="14.8" cy="12.4" r="1.7" fill="#fff"/><path d="M9.5 16.2c1.6 1 3.4 1 5 0" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M12 7V4.4" stroke="#3f8cff" stroke-width="1.6"/><circle cx="12" cy="3.4" r="1.4" fill="#e81123"/>',
   parkour:'<rect x="2.5" y="18.5" width="19" height="2.4" rx="1.2" fill="#8a99a8"/><circle cx="14.2" cy="4.8" r="1.9" fill="#2d3a4a"/><path d="M13.5 7.2l-3.8 2.4-2.9-.8M13.9 8.2l-.6 4-3.4 3 1.5 3.3M13.3 12.2l3.4 1.7 1.9 3" stroke="#e8590c" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
   folder:'<path fill="#f0b429" d="M2 5.5C2 4.7 2.7 4 3.5 4h5.2l2 2.6h9.8c.8 0 1.5.7 1.5 1.5V10H2z"/><path fill="#ffd166" d="M2 9.5h20v8.9c0 .9-.7 1.6-1.5 1.6h-17c-.8 0-1.5-.7-1.5-1.6z"/>',
@@ -897,8 +908,8 @@ const WM={
     win.innerHTML=`
       <div class="titlebar"><span class="t-icon">${aicon(appId,15)}</span><span class="t-title">${esc(app.name)}</span>
         <div class="win-controls">
-          <button class="wc-min" title="Свернуть">🗕</button>
-          <button class="wc-max" title="Развернуть">🗖</button>
+          <button class="wc-min" title="Свернуть"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.wcmin}</svg></button>
+          <button class="wc-max" title="Развернуть"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.wcmax}</svg></button>
           <button class="wc-close" title="Закрыть">✕</button>
         </div></div>
       <div class="win-body"></div>
@@ -943,12 +954,12 @@ const WM={
     const s=w.el.style;
     if(w.maximized){
       w.maximized=false;w.el.classList.remove('maximized');
-      Object.assign(s,w.prev);$('.wc-max',w.el).textContent='🗖';
+      Object.assign(s,w.prev);$('.wc-max',w.el).innerHTML='<svg class="ic-svg" viewBox="0 0 24 24">'+ICONS.wcmax+'</svg>';
     }else{
       w.maximized=true;w.el.classList.add('maximized');
       w.prev={left:s.left,top:s.top,width:s.width,height:s.height};
       Object.assign(s,{left:'0px',top:'0px',width:'100%',height:`calc(100% - var(--tb-h))`});
-      $('.wc-max',w.el).textContent='🗗';
+      $('.wc-max',w.el).innerHTML='<svg class="ic-svg" viewBox="0 0 24 24">'+ICONS.wcrest+'</svg>';
     }
   },
   snap(id,side){
@@ -957,7 +968,7 @@ const WM={
     w.maximized=false;w.el.classList.remove('maximized');
     const s=w.el.style;s.transition='all .15s';
     const H=`calc(100% - var(--tb-h))`;
-    if(side==='max'){w.maximized=true;w.el.classList.add('maximized');Object.assign(s,{left:'0px',top:'0px',width:'100%',height:H});$('.wc-max',w.el).textContent='🗗'}
+    if(side==='max'){w.maximized=true;w.el.classList.add('maximized');Object.assign(s,{left:'0px',top:'0px',width:'100%',height:H});$('.wc-max',w.el).innerHTML='<svg class="ic-svg" viewBox="0 0 24 24">'+ICONS.wcrest+'</svg>'}
     else if(side==='left')Object.assign(s,{left:'0px',top:'0px',width:'50%',height:H});
     else if(side==='right')Object.assign(s,{left:'50%',top:'0px',width:'50%',height:H});
     setTimeout(()=>s.transition='',200);
@@ -1896,7 +1907,7 @@ AppRegistry.edge={
       <div class="edge-bar">
         <button class="tb-round" data-a="back" title="Назад">←</button>
         <button class="tb-round" data-a="fwd" title="Вперёд">→</button>
-        <button class="tb-round" data-a="home" title="Главная">⌂</button>
+        <button class="tb-round" data-a="home" title="Главная"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.home}</svg></button>
         <input class="field edge-addr" placeholder="Поиск или адрес" style="border-radius:16px">
         <button class="tb-round" data-a="fav" title="Избранное">⭐</button>
       </div>
@@ -1948,7 +1959,7 @@ AppRegistry.edge={
         return `<div class="edge-page"><div class="edge-logo">${aicon('globe')}</div><div style="text-align:center;color:var(--text-sec);font-size:12px;margin-bottom:14px">${p.site}</div>${s.html}<p style="margin-top:26px;text-align:center"><button class="btn" data-a="home">← На главную</button></p></div>`;}
       if(p.t==='fav')return `<div class="edge-page"><h2>⭐ Избранное</h2><div class="edge-links">${Object.entries(SITES).map(([k,s])=>`<div class="edge-link" data-site="${k}"><span class="ic">${aicon('globe')}</span>${s.title}</div>`).join('')}</div></div>`;
       if(p.t==='web')return `<div class="edge-web-wrap">
-          <div class="edge-warn"><span style="display:inline-flex;align-items:center;gap:5px">${aicon('globe',13)} ${esc(p.url)}</span><span style="flex:1"></span><span style="opacity:.8">Некоторые сайты запрещают встраивание</span><button data-a="ext">Открыть в новом окне ↗</button><button data-a="reload">⟳</button></div>
+          <div class="edge-warn"><span style="display:inline-flex;align-items:center;gap:5px">${aicon('globe',13)} ${esc(p.url)}</span><span style="flex:1"></span><span style="opacity:.8">Некоторые сайты запрещают встраивание</span><button data-a="ext">Открыть в новом окне ↗</button><button data-a="reload" title="Обновить" style="display:inline-flex;align-items:center"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.refresh}</svg></button></div>
           <iframe class="edge-frame" src="${esc(p.url)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
         </div>`;
       return '';
@@ -2310,9 +2321,9 @@ AppRegistry.media={
         <div class="mp-title"></div>
         <div class="mp-prog"><i></i></div>
         <div class="mp-ctrl">
-          <button data-a="prev" title="Предыдущий">⏮</button>
-          <button class="big" data-a="play" title="Воспроизвести">▶</button>
-          <button data-a="next" title="Следующий">⏭</button>
+          <button data-a="prev" title="Предыдущий"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.mprev}</svg></button>
+          <button class="big" data-a="play" title="Воспроизвести"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.mplay}</svg></button>
+          <button data-a="next" title="Следующий"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.mnext}</svg></button>
           <input type="range" data-a="vol" min="0" max="100" style="width:110px" title="Громкость">
         </div>
         <div class="mp-list"></div>
@@ -2340,13 +2351,13 @@ AppRegistry.media={
       D.playing=false;
       clearTimeout(D.noteTimer);clearInterval(D.progTimer);
       if(D.audio){D.audio.pause();D.audio=null}
-      $('[data-a=play]',w.body).textContent='▶';
+      $('[data-a=play]',w.body).innerHTML='<svg class="ic-svg" viewBox="0 0 24 24">'+ICONS.mplay+'</svg>';
       MediaPlayer.playIdx=null;
     }
     function play(){
       if(D.playing){stop();return}
       D.playing=true;MediaPlayer.winId=w.id;MediaPlayer.playIdx=D.cur;
-      $('[data-a=play]',w.body).textContent='⏸';
+      $('[data-a=play]',w.body).innerHTML='<svg class="ic-svg" viewBox="0 0 24 24">'+ICONS.mpause+'</svg>';
       const track=D.playlist[D.cur];
       if(track.data){
         const a=new Audio(track.data);D.audio=a;a.volume=MediaPlayer.vol;
@@ -3372,7 +3383,7 @@ AppRegistry.aiassist={
         <button>Что ты умеешь?</button><button>Открой калькулятор</button>
         <button>Смени тему</button><button>Создай папку Проекты</button>
       </div>
-      <div class="asst-input"><button class="btn" id="asst-cfg" title="Настройки ИИ и API-ключ"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.gear}</svg></button><input placeholder="Спросите что-нибудь…"><button class="btn primary">➤</button></div>
+      <div class="asst-input"><button class="btn" id="asst-cfg" title="Настройки ИИ и API-ключ"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.gear}</svg></button><input placeholder="Спросите что-нибудь…"><button class="btn primary" title="Отправить" style="display:inline-flex;align-items:center;gap:6px"><svg class="ic-svg" viewBox="0 0 24 24">${ICONS.send}</svg></button></div>
       <div id="asst-panel" class="asst-cfg hidden"></div>
     </div>`;
     const D=w.data;
